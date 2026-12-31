@@ -1,5 +1,7 @@
 # Vigil Sentinel Pro — Real-Time Multi-Camera AI Vision, Face Recognition, Attendance & PPE Safety Platform
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gamaali429-coder/vigil-sentinel-pro/blob/main/colab/Vigil_Sentinel_Pro_Colab.ipynb)
+
 > **Academic Grading & Supervisor Evaluation Repository**  
 > **Forensic Watermark ID:** `VSP-GRADE-AEE022B490F5` | **Release Timestamp (UTC):** `2026-12-31T16:08:15Z`  
 > **License:** Proprietary — All Rights Reserved (see [`PROPRIETARY_LICENSE_AND_RESTRICTIONS.txt`](./PROPRIETARY_LICENSE_AND_RESTRICTIONS.txt))
@@ -186,6 +188,24 @@ All metrics below were measured live on the project test suite (Windows CPU — 
    - Starts the Python AI Vision Bridge on `http://127.0.0.1:8001`
    - Starts the Next.js Web App on `http://localhost:3000`
 4. Open **`http://localhost:3000`** in Chrome/Edge and click **Allow** when prompted for camera permissions.
+
+
+### 6B. Run in Google Colab (Free Cloud GPU / CPU)
+
+You can test the **Python AI Vision Engine (`YOLO26` + `InsightFace ArcFace` + `Demographics` + `7-Layer Realism Filter` + `FastAPI Bridge`)** directly in **Google Colab** without installing Python or PostgreSQL locally:
+
+1. Open [`colab/Vigil_Sentinel_Pro_Colab.ipynb`](./colab/Vigil_Sentinel_Pro_Colab.ipynb) in Google Colab:  
+   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gamaali429-coder/vigil-sentinel-pro/blob/main/colab/Vigil_Sentinel_Pro_Colab.ipynb)  
+   *(Because this repository is **Private**, either enable **Include private repos** under Colab's GitHub tab after signing in, or download `Vigil_Sentinel_Pro_Colab.ipynb` and upload it directly via **Colab → File → Upload notebook**.)*
+2. Optional: select **Runtime → Change runtime type → T4 GPU**.
+3. Run **Cells 2 → 6**:
+   - **Cell 2** installs CPU/GPU dependencies automatically (`ultralytics`, `insightface`, `onnxruntime`, `fastapi`, `opencv-python-headless`).
+   - **Cell 3** accepts `Vigil-Sentinel-Pro-Supervisor-Evaluation.zip` upload into `/content/vigil-sentinel-pro`.
+   - **Cell 4** runs `vision_bridge_server.py --selftest` and initializes YOLO26 + InsightFace `buffalo_l`.
+   - **Cell 5** runs interactive **1-photo enrolment + group photo recognition, demographics, and `Raw → Shown` filter stats** rendered inline.
+   - **Cell 6** starts the FastAPI Vision Bridge on port `8001` and verifies `GET /health` returns `200 OK`.
+
+> **Note:** Google Colab runs the **Python AI Vision Engine** interactively in the cloud. For the full **Next.js 16 web UI + PostgreSQL 16 database + live laptop/phone QR camera wall**, use Section 6 (`setup-evaluation.bat` → `start-evaluation.bat`).
 
 ---
 

@@ -6,7 +6,7 @@ const TEXT_EXTS = new Set([
   ".ts", ".tsx", ".js", ".mjs", ".cjs", ".jsx",
   ".py", ".json", ".md", ".txt", ".bat", ".sh",
   ".ps1", ".yml", ".yaml", ".css", ".html",
-  ".svg", ".example", ".gitignore", ".gitattributes",
+  ".svg", ".example", ".gitignore", ".gitattributes", ".ipynb",
 ]);
 
 function isTextFile(relPath) {
