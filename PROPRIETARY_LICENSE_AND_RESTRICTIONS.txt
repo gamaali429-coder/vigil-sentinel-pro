@@ -1,0 +1,24 @@
+========================================================================
+VIGIL SENTINEL PRO — PROPRIETARY ACADEMIC SUBMISSION (ALL RIGHTS RESERVED)
+========================================================================
+Forensic Watermark ID : VSP-GRADE-AEE022B490F5
+Release Generated UTC : 2026-12-31T16:08:15Z
+Submission Purpose    : University / Supervisor Grading & Live Evaluation
+
+COPYRIGHT, CODE & DESIGN PROTECTION NOTICE:
+1. This repository/archive contains the readable source code and
+   architecture of Vigil Sentinel Pro solely for academic inspection,
+   grading, and authorized live evaluation.
+2. Every TypeScript/React file under src/ and every Python module under
+   vision_service/ is stamped with Forensic Watermark ID: VSP-GRADE-AEE022B490F5
+   and cryptographically hashed in MANIFEST_SHA256.json.
+3. Without explicit written permission from the author, you may NOT:
+   - Upload, publish, or commit this project or its code to any other
+     public/private repository, cloud drive, or external website.
+   - Copy, redistribute, sublicense, or reuse the source code, AI vision
+     pipeline, UI design, layout system, or branding in another project.
+4. Full-Access Administrator credentials and private .env API keys are
+   NOT included. Quick Demo Login is disabled at runtime.
+
+Watermark Trace ID: VSP-GRADE-AEE022B490F5
+========================================================================

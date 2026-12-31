@@ -1,0 +1,239 @@
+{
+  "version": "2.0.0",
+  "description": "18-Sector Global Institution, Business, Workforce & Zone Access Control Taxonomy for Vigil Sentinel Pro.",
+  "hierarchy_levels": ["Organization", "Branch / Campus / Site", "Building / Floor", "Zone / Camera"],
+  "default_hierarchy": {
+    "organization": "Vigil Sentinel Enterprise",
+    "branch": "Headquarters / Main Campus",
+    "building_floor": "Main Building - Floor 1",
+    "zone": "Main Entrance"
+  },
+  "sectors": {
+    "education": {
+      "key": "education",
+      "label": "Education & Academia",
+      "facilities": ["Universities", "Colleges", "Schools", "Technical Institutes", "Coaching Academies", "Libraries", "Research Labs", "Hostels/Dormitories"],
+      "roles": ["Chancellor", "Vice Chancellor", "Dean", "Principal", "HOD", "Professor", "Lecturer", "Instructor", "Lab Assistant", "Teaching Assistant", "Undergraduate Student", "Postgraduate/PhD Student", "Intern", "Alumni", "Exam Invigilator", "Librarian", "Admin Clerk", "Hostel Warden", "Parent/Guardian", "Campus Security", "Bus Driver"],
+      "default_shift": { "start": "08:30", "end": "16:30", "grace_minutes": 15 },
+      "ppe_checklist": ["id_badge", "lab_coat", "safety_glasses", "gloves"],
+      "enabled_flags": ["student_attendance", "ppe_safety_engine", "electronics_inventory", "fire_smoke_engine", "perimeter_intrusion_engine"],
+      "zone_rules": [
+        { "zone_name": "Chemical Storage", "building_floor": "Science Block - B1", "allowed_roles": ["Lab Assistant", "Professor", "HOD"], "required_ppe": ["hazmat_suit", "goggles", "gloves", "respirator"], "deny_severity": "CRITICAL" },
+        { "zone_name": "Server Room", "building_floor": "IT Center - F2", "allowed_roles": ["Admin Clerk", "Lab Assistant", "HOD"], "required_ppe": ["id_badge"], "deny_severity": "CRITICAL" },
+        { "zone_name": "Exam Hall", "building_floor": "Main Block - F1", "allowed_roles": ["Exam Invigilator", "Undergraduate Student", "Postgraduate/PhD Student", "Dean"], "required_ppe": ["id_badge"], "deny_severity": "HIGH" }
+      ]
+    },
+    "corporate": {
+      "key": "corporate",
+      "label": "Corporate, IT & Commercial Offices",
+      "facilities": ["Tech Companies", "Software Houses", "Corporate HQs", "BPO/Call Centers", "Co-Working Spaces", "Law/Accounting/Consulting Firms", "Real Estate Agencies"],
+      "roles": ["CEO/Founder", "Managing Director", "CTO/CFO/COO", "VP", "Department Head", "Project Manager", "Team Lead", "Software Engineer", "AI/Data Scientist", "Designer", "HR Manager", "Recruiter", "Accountant", "Sales/Marketing Executive", "Customer Support Agent", "Receptionist", "Office Boy/Peon", "IT Support", "Intern", "Client/VIP Visitor", "Delivery Courier"],
+      "default_shift": { "start": "09:00", "end": "18:00", "grace_minutes": 15 },
+      "ppe_checklist": ["id_badge"],
+      "enabled_flags": ["student_attendance", "electronics_inventory", "perimeter_intrusion_engine", "fire_smoke_engine"],
+      "zone_rules": [
+        { "zone_name": "Server Room", "building_floor": "Tower A - F4", "allowed_roles": ["CTO/CFO/COO", "IT Support", "Software Engineer"], "required_ppe": ["id_badge"], "deny_severity": "CRITICAL" },
+        { "zone_name": "Executive Floor", "building_floor": "Tower A - F8", "allowed_roles": ["CEO/Founder", "Managing Director", "CTO/CFO/COO", "VP", "Receptionist"], "required_ppe": ["id_badge"], "deny_severity": "HIGH" }
+      ]
+    },
+    "healthcare": {
+      "key": "healthcare",
+      "label": "Healthcare, Hospitals & Clinics",
+      "facilities": ["Hospitals", "Emergency/Trauma Centers", "Clinics", "Diagnostic Labs", "Pharmacies", "Dental/Eye Centers", "Rehab Facilities", "Veterinary Hospitals"],
+      "roles": ["Medical Director", "Surgeon", "Specialist Doctor", "Resident/House Officer", "Nurse", "Head Nurse", "Paramedic/EMT", "Pharmacist", "Lab Technician", "Radiologist", "Reception/Triage Staff", "Ward Boy", "Ambulance Driver", "Sanitation/Biohazard Staff", "Inpatient", "Outpatient", "Attendant/Visitor"],
+      "default_shift": { "start": "08:00", "end": "20:00", "grace_minutes": 10 },
+      "ppe_checklist": ["face_mask", "gloves", "lab_coat", "safety_glasses"],
+      "enabled_flags": ["student_attendance", "ppe_safety_engine", "chemical_hazmat_engine", "fire_smoke_engine"],
+      "zone_rules": [
+        { "zone_name": "ICU & Operating Theater", "building_floor": "Clinical Wing - F2", "allowed_roles": ["Surgeon", "Specialist Doctor", "Nurse", "Head Nurse"], "required_ppe": ["face_mask", "gloves", "gown"], "deny_severity": "CRITICAL" },
+        { "zone_name": "Pharmacy Vault", "building_floor": "Ground Floor", "allowed_roles": ["Pharmacist", "Medical Director"], "required_ppe": ["id_badge"], "deny_severity": "CRITICAL" }
+      ]
+    },
+    "manufacturing": {
+      "key": "manufacturing",
+      "label": "Manufacturing, Factories & Heavy Industry",
+      "facilities": ["Textile Mills", "Automotive Plants", "Food Processing", "Steel/Cement Plants", "Electronics Assembly", "Chemical & Petrochemical Plants", "Packaging Units", "Power Plants"],
+      "roles": ["Plant Manager", "Production Supervisor", "Shift In-Charge", "Quality Control (QC/QA) Inspector", "Safety Officer (HSE)", "Mechanical/Electrical Engineer", "CNC/Machine Operator", "Assembly Line Worker", "Welder", "Forklift/Crane Operator", "Maintenance Technician", "Boiler Operator", "Chemical Handler", "Helper/Laborer", "Storekeeper", "Raw-Material Supplier", "Truck Driver"],
+      "default_shift": { "start": "07:00", "end": "15:00", "grace_minutes": 10 },
+      "ppe_checklist": ["hard_hat", "high_vis_vest", "safety_glasses", "gloves", "safety_boots", "ear_protection"],
+      "enabled_flags": ["ppe_safety_engine", "chemical_hazmat_engine", "fire_smoke_engine", "traffic_rules_engine", "student_attendance"],
+      "zone_rules": [
+        { "zone_name": "Assembly Floor", "building_floor": "Plant Hall 1", "allowed_roles": ["Plant Manager", "Production Supervisor", "Shift In-Charge", "Assembly Line Worker", "CNC/Machine Operator", "Safety Officer (HSE)"], "required_ppe": ["hard_hat", "high_vis_vest", "safety_boots"], "deny_severity": "HIGH" },
+        { "zone_name": "Chemical Vat Bay", "building_floor": "Unit B - East", "allowed_roles": ["Chemical Handler", "Safety Officer (HSE)", "Plant Manager"], "required_ppe": ["hazmat_suit", "respirator", "goggles", "gloves"], "deny_severity": "CRITICAL" }
+      ]
+    },
+    "hospitality": {
+      "key": "hospitality",
+      "label": "Hospitality, Restaurants, Cafes & Catering",
+      "facilities": ["Fine-Dining Restaurants", "Fast-Food Chains", "Cafes", "Cloud Kitchens", "Bakeries", "Hotels", "Resorts", "Banquet/Event Halls"],
+      "roles": ["Owner/Franchisee", "General Manager", "Restaurant Manager", "Floor Supervisor", "Executive Chef", "Sous Chef", "Line Cook", "Baker", "Barista", "Waiter/Server", "Busser", "Cashier", "Host/Hostess", "Kitchen Helper/Dishwasher", "Housekeeping", "Concierge", "Bellboy", "Valet", "Delivery Rider", "Dining Guest"],
+      "default_shift": { "start": "10:00", "end": "22:00", "grace_minutes": 10 },
+      "ppe_checklist": ["hairnet", "gloves", "apron", "face_mask"],
+      "enabled_flags": ["student_attendance", "ppe_safety_engine", "fire_smoke_engine", "animal_detection_engine"],
+      "zone_rules": [
+        { "zone_name": "Kitchen", "building_floor": "Ground Floor - Back", "allowed_roles": ["Executive Chef", "Sous Chef", "Line Cook", "Baker", "Kitchen Helper/Dishwasher"], "required_ppe": ["hairnet", "gloves", "apron"], "deny_severity": "HIGH" },
+        { "zone_name": "Cold Storage", "building_floor": "Basement", "allowed_roles": ["Executive Chef", "Sous Chef", "Restaurant Manager"], "required_ppe": ["gloves", "id_badge"], "deny_severity": "HIGH" }
+      ]
+    },
+    "retail": {
+      "key": "retail",
+      "label": "Retail, Shopping Malls, Supermarkets & Showrooms",
+      "facilities": ["Malls", "Hypermarkets", "Grocery Stores", "Electronics Showrooms", "Clothing/Fashion Outlets", "Jewelry Stores", "Wholesale Markets", "Car Dealerships"],
+      "roles": ["Store Manager", "Assistant Manager", "Floor Supervisor", "Cashier/POS Operator", "Sales Associate", "Inventory/Stock Clerk", "Merchandiser", "Loss-Prevention/Security Guard", "Warehouse Loader", "Cleaner", "Customer/Shopper", "Brand Promoter", "Supplier/Vendor"],
+      "default_shift": { "start": "09:30", "end": "21:30", "grace_minutes": 10 },
+      "ppe_checklist": ["id_badge"],
+      "enabled_flags": ["student_attendance", "electronics_inventory", "perimeter_intrusion_engine", "fire_smoke_engine"],
+      "zone_rules": [
+        { "zone_name": "Cash Office", "building_floor": "Back Office - F1", "allowed_roles": ["Store Manager", "Assistant Manager", "Cashier/POS Operator"], "required_ppe": ["id_badge"], "deny_severity": "CRITICAL" },
+        { "zone_name": "Stockroom", "building_floor": "Rear Dock", "allowed_roles": ["Inventory/Stock Clerk", "Warehouse Loader", "Store Manager"], "required_ppe": ["high_vis_vest"], "deny_severity": "HIGH" }
+      ]
+    },
+    "construction": {
+      "key": "construction",
+      "label": "Construction, Mining, Oil & Gas & Energy",
+      "facilities": ["Building Sites", "Highway/Bridge Projects", "Solar/Wind Farms", "Oil Refineries", "Mining Operations", "Utilities/Grid Stations"],
+      "roles": ["Site Director", "Civil/Structural Engineer", "Site Supervisor", "HSE Inspector", "Surveyor", "Mason", "Carpenter", "Electrician", "Plumber", "Steel Fixer", "Heavy Equipment Operator", "Scaffolder", "Rigging Crew", "Sub-Contractor", "Daily-Wage Worker", "Inspector"],
+      "default_shift": { "start": "07:00", "end": "17:00", "grace_minutes": 15 },
+      "ppe_checklist": ["hard_hat", "high_vis_vest", "safety_boots", "gloves", "fall_harness", "safety_glasses"],
+      "enabled_flags": ["ppe_safety_engine", "traffic_rules_engine", "fire_smoke_engine", "chemical_hazmat_engine", "perimeter_intrusion_engine"],
+      "zone_rules": [
+        { "zone_name": "Scaffolding Zone", "building_floor": "Site Exterior - Elevation", "allowed_roles": ["Scaffolder", "Rigging Crew", "HSE Inspector", "Site Supervisor"], "required_ppe": ["hard_hat", "high_vis_vest", "fall_harness", "safety_boots"], "deny_severity": "CRITICAL" },
+        { "zone_name": "Active Crane Perimeter", "building_floor": "Yard Central", "allowed_roles": ["Heavy Equipment Operator", "Rigging Crew", "HSE Inspector"], "required_ppe": ["hard_hat", "high_vis_vest"], "deny_severity": "CRITICAL" }
+      ]
+    },
+    "logistics": {
+      "key": "logistics",
+      "label": "Logistics, Warehousing, Supply Chain & Ports",
+      "facilities": ["Fulfillment Centers", "Cold Storage", "Freight Terminals", "Courier Hubs", "Dry Ports", "Sea Ports", "Customs Warehouses"],
+      "roles": ["Warehouse Manager", "Dispatch Coordinator", "Inventory Controller", "Picker/Packer", "Forklift Driver", "Dock Loader", "Fleet Manager", "Heavy Truck/Van Driver", "Customs Officer", "Gate Checker", "Courier Agent"],
+      "default_shift": { "start": "06:00", "end": "14:00", "grace_minutes": 10 },
+      "ppe_checklist": ["hard_hat", "high_vis_vest", "safety_boots", "gloves"],
+      "enabled_flags": ["ppe_safety_engine", "traffic_rules_engine", "license_plate_ocr", "electronics_inventory"],
+      "zone_rules": [
+        { "zone_name": "Loading Dock", "building_floor": "Bay 1-6", "allowed_roles": ["Forklift Driver", "Dock Loader", "Dispatch Coordinator", "Gate Checker"], "required_ppe": ["hard_hat", "high_vis_vest", "safety_boots"], "deny_severity": "HIGH" },
+        { "zone_name": "No-Entry Lane", "building_floor": "Yard Gate", "allowed_roles": ["Heavy Truck/Van Driver", "Forklift Driver"], "required_ppe": ["high_vis_vest"], "deny_severity": "HIGH" }
+      ]
+    },
+    "banking": {
+      "key": "banking",
+      "label": "Banking, Finance & High-Security Vaults",
+      "facilities": ["Commercial Banks", "Microfinance Branches", "Currency Exchanges", "Cash-in-Transit Depots", "Insurance HQs"],
+      "roles": ["Branch Manager", "Operations Manager", "Teller/Cashier", "Relationship Manager", "Loan Officer", "Compliance/Audit Officer", "Armed Security Guard", "Cash-Van Crew", "ATM Technician", "Account Holder/Customer"],
+      "default_shift": { "start": "09:00", "end": "17:00", "grace_minutes": 5 },
+      "ppe_checklist": ["id_badge"],
+      "enabled_flags": ["student_attendance", "perimeter_intrusion_engine", "license_plate_ocr", "fire_smoke_engine"],
+      "zone_rules": [
+        { "zone_name": "Strong Room / Vault", "building_floor": "Basement - B1", "allowed_roles": ["Branch Manager", "Operations Manager", "Cash-Van Crew"], "required_ppe": ["id_badge"], "deny_severity": "CRITICAL" }
+      ]
+    },
+    "government": {
+      "key": "government",
+      "label": "Government, Defense, Law Enforcement & Municipal",
+      "facilities": ["Government Ministries", "Courts", "Police Stations", "Border Checkpoints", "Embassies", "Toll Plazas", "Safe City Command Centers", "Fire Stations"],
+      "roles": ["Director/Commissioner", "Officer", "Inspector", "Constable/Guard", "Clerk", "Magistrate/Legal Staff", "Firefighter", "Dispatch Operator", "Citizen/Applicant", "Authorized Contractor", "Detainee/Restricted Watchlist"],
+      "default_shift": { "start": "08:00", "end": "16:00", "grace_minutes": 10 },
+      "ppe_checklist": ["id_badge", "high_vis_vest"],
+      "enabled_flags": ["traffic_rules_engine", "license_plate_ocr", "perimeter_intrusion_engine", "fire_smoke_engine", "student_attendance"],
+      "zone_rules": [
+        { "zone_name": "Command Control Center", "building_floor": "HQ - F3", "allowed_roles": ["Director/Commissioner", "Officer", "Dispatch Operator"], "required_ppe": ["id_badge"], "deny_severity": "CRITICAL" }
+      ]
+    },
+    "agriculture": {
+      "key": "agriculture",
+      "label": "Agriculture, Livestock, Poultry & Smart Farms",
+      "facilities": ["Crop Farms", "Dairy Farms", "Poultry Sheds", "Fish Hatcheries", "Orchards", "Grain Silos", "Greenhouses"],
+      "roles": ["Farm Manager", "Agronomist", "Veterinarian", "Livestock Handler", "Tractor/Harvester Operator", "Irrigation Technician", "Field Worker", "Cold-Chain Driver", "Inspector"],
+      "default_shift": { "start": "06:00", "end": "14:00", "grace_minutes": 15 },
+      "ppe_checklist": ["boots", "gloves", "hat"],
+      "enabled_flags": ["animal_detection_engine", "perimeter_intrusion_engine", "traffic_rules_engine", "fire_smoke_engine"],
+      "zone_rules": [
+        { "zone_name": "Bio-Secure Poultry Shed", "building_floor": "North Sector", "allowed_roles": ["Farm Manager", "Veterinarian", "Livestock Handler"], "required_ppe": ["boots", "gloves", "face_mask"], "deny_severity": "HIGH" }
+      ]
+    },
+    "transport": {
+      "key": "transport",
+      "label": "Transport, Aviation, Rail & Smart Traffic",
+      "facilities": ["Airports", "Railway/Metro Stations", "Bus Terminals", "Highway Toll Gates", "Parking Plazas", "Fleet Yards"],
+      "roles": ["Station Master", "Traffic Controller", "Ground Crew", "Baggage Handler", "Ticket Inspector", "Pilot/Driver", "Security Screener", "Maintenance Crew", "Passenger", "Unauthorized Trespasser"],
+      "default_shift": { "start": "00:00", "end": "08:00", "grace_minutes": 5 },
+      "ppe_checklist": ["high_vis_vest", "ear_protection", "id_badge"],
+      "enabled_flags": ["traffic_rules_engine", "license_plate_ocr", "animal_detection_engine", "perimeter_intrusion_engine", "fire_smoke_engine"],
+      "zone_rules": [
+        { "zone_name": "Airside / Track Corridor", "building_floor": "Restricted Zone A", "allowed_roles": ["Ground Crew", "Maintenance Crew", "Security Screener"], "required_ppe": ["high_vis_vest", "ear_protection"], "deny_severity": "CRITICAL" }
+      ]
+    },
+    "pharma_labs": {
+      "key": "pharma_labs",
+      "label": "Pharmaceutical, Chemical & Biotech Laboratories",
+      "facilities": ["Cleanrooms", "R&D Labs", "Chemical Storage Depots", "Bio-Safety Facilities"],
+      "roles": ["Lab Director", "Principal Scientist", "Chemist", "Microbiologist", "Cleanroom Technician", "Hazmat Specialist", "QA Auditor", "Sample Courier"],
+      "default_shift": { "start": "08:30", "end": "17:00", "grace_minutes": 10 },
+      "ppe_checklist": ["hazmat_suit", "lab_coat", "goggles", "nitrile_gloves", "respirator"],
+      "enabled_flags": ["chemical_hazmat_engine", "ppe_safety_engine", "fire_smoke_engine", "animal_detection_engine", "student_attendance"],
+      "zone_rules": [
+        { "zone_name": "BSL-2 Cleanroom", "building_floor": "Lab Wing - F2", "allowed_roles": ["Lab Director", "Principal Scientist", "Microbiologist", "Cleanroom Technician"], "required_ppe": ["lab_coat", "goggles", "nitrile_gloves", "face_mask"], "deny_severity": "CRITICAL" },
+        { "zone_name": "Chemical Storage", "building_floor": "Annex B", "allowed_roles": ["Hazmat Specialist", "Chemist", "Lab Director"], "required_ppe": ["hazmat_suit", "respirator", "goggles", "gloves"], "deny_severity": "CRITICAL" }
+      ]
+    },
+    "datacenter": {
+      "key": "datacenter",
+      "label": "Data Centers, Telecom & Critical Infrastructure",
+      "facilities": ["Server Farms", "Telecom Exchanges", "Fiber NOCs", "Broadcast Studios"],
+      "roles": ["NOC Engineer", "Systems Administrator", "Network Technician", "Physical Security Officer", "Escorted Vendor", "Facility HVAC/Power Engineer"],
+      "default_shift": { "start": "08:00", "end": "16:00", "grace_minutes": 5 },
+      "ppe_checklist": ["id_badge", "ear_protection"],
+      "enabled_flags": ["perimeter_intrusion_engine", "fire_smoke_engine", "electronics_inventory", "student_attendance"],
+      "zone_rules": [
+        { "zone_name": "Server Room", "building_floor": "Data Hall 1", "allowed_roles": ["NOC Engineer", "Systems Administrator", "Network Technician", "Facility HVAC/Power Engineer"], "required_ppe": ["id_badge"], "deny_severity": "CRITICAL" }
+      ]
+    },
+    "residential": {
+      "key": "residential",
+      "label": "Residential, Gated Societies & Smart Buildings",
+      "facilities": ["Apartments", "Housing Societies", "Villas", "Hostels", "Commercial Towers"],
+      "roles": ["Society Admin", "Resident/Owner", "Tenant", "Domestic Staff/Househelp", "Maintenance Plumber/Electrician", "Gate Guard", "Registered Guest", "Unverified Visitor", "Delivery Rider"],
+      "default_shift": { "start": "08:00", "end": "20:00", "grace_minutes": 15 },
+      "ppe_checklist": ["id_badge"],
+      "enabled_flags": ["traffic_rules_engine", "license_plate_ocr", "animal_detection_engine", "perimeter_intrusion_engine", "fire_smoke_engine"],
+      "zone_rules": [
+        { "zone_name": "Electrical Substation", "building_floor": "Utility Block", "allowed_roles": ["Society Admin", "Maintenance Plumber/Electrician"], "required_ppe": ["insulated_gloves", "safety_boots"], "deny_severity": "CRITICAL" }
+      ]
+    },
+    "events": {
+      "key": "events",
+      "label": "Events, Stadiums, Religious & Community Centers",
+      "facilities": ["Mosques", "Churches", "Temples", "Stadiums", "Exhibition Halls", "Conference Centers", "Parks"],
+      "roles": ["Event Organizer", "Volunteer", "Steward/Usher", "VIP/Speaker", "Media/Press Crew", "Medical First-Aid", "Security Team", "Attendee"],
+      "default_shift": { "start": "09:00", "end": "21:00", "grace_minutes": 10 },
+      "ppe_checklist": ["id_badge", "high_vis_vest"],
+      "enabled_flags": ["perimeter_intrusion_engine", "fire_smoke_engine", "animal_detection_engine", "electronics_inventory"],
+      "zone_rules": [
+        { "zone_name": "VIP Stage Backstage", "building_floor": "Main Arena", "allowed_roles": ["Event Organizer", "VIP/Speaker", "Security Team", "Media/Press Crew"], "required_ppe": ["id_badge"], "deny_severity": "HIGH" }
+      ]
+    },
+    "automotive": {
+      "key": "automotive",
+      "label": "Automotive Workshops & Service Centers",
+      "facilities": ["Mechanics", "Body Shops", "Tire/Alignment Centers", "Car Washes", "Inspection Lanes"],
+      "roles": ["Service Advisor", "Master Mechanic", "Auto Electrician", "Denter/Painter", "Parts Manager", "Detailer", "Vehicle Owner"],
+      "default_shift": { "start": "09:00", "end": "18:00", "grace_minutes": 15 },
+      "ppe_checklist": ["safety_glasses", "gloves", "safety_boots", "face_mask"],
+      "enabled_flags": ["ppe_safety_engine", "license_plate_ocr", "fire_smoke_engine", "chemical_hazmat_engine"],
+      "zone_rules": [
+        { "zone_name": "Paint Booth", "building_floor": "Bay 4", "allowed_roles": ["Denter/Painter", "Master Mechanic"], "required_ppe": ["respirator", "goggles", "gloves"], "deny_severity": "HIGH" }
+      ]
+    },
+    "ngo": {
+      "key": "ngo",
+      "label": "Non-Profits, NGOs, Relief Camps & Aid Distribution",
+      "facilities": ["Aid Depots", "Field Shelters", "Distribution Centers"],
+      "roles": ["Field Coordinator", "Relief Worker", "Medical Volunteer", "Logistics Officer", "Beneficiary/Recipient", "Auditor"],
+      "default_shift": { "start": "08:00", "end": "17:00", "grace_minutes": 15 },
+      "ppe_checklist": ["high_vis_vest", "id_badge"],
+      "enabled_flags": ["student_attendance", "ppe_safety_engine", "perimeter_intrusion_engine", "fire_smoke_engine"],
+      "zone_rules": [
+        { "zone_name": "Supply Dispatch Tent", "building_floor": "Camp Sector A", "allowed_roles": ["Field Coordinator", "Logistics Officer", "Relief Worker"], "required_ppe": ["high_vis_vest", "id_badge"], "deny_severity": "HIGH" }
+      ]
+    }
+  }
+}

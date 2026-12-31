@@ -1,0 +1,28 @@
+========================================================================
+VIGIL SENTINEL PRO — SUPERVISOR GRADING & EVALUATION GUIDE
+========================================================================
+Watermark ID: VSP-GRADE-AEE022B490F5
+
+1. AUTHORIZED EVALUATION ACCOUNT (CONTROL ROLE ONLY)
+   Email    : organizer@vigilai.pro
+   Password : VSP-mQxYre7DjRLF
+   Scope    : Live Cameras, Real-Time Detection, Face Recognition,
+              Demographics, Attendance, PPE & Rules, Event Gallery,
+              Exports (PDF / Excel / CSV)
+
+   * Full-Access Admin credentials are NOT included.
+   * 1-Click Quick Demo Login is disabled (DISABLE_QUICK_DEMO_LOGIN=true).
+
+2. HOW TO RUN ON A FRESH WINDOWS PC
+   Prerequisites: Node.js 20+, Python 3.12, PostgreSQL 16.
+   Step 1: Clone the GitHub repository (or extract the ZIP).
+   Step 2: Run setup-evaluation.bat (first time only — creates .env,
+           runs npm install, pushes PostgreSQL schema, installs Python
+           requirements, and activates the Control account).
+   Step 3: Double-click start-evaluation.bat and open http://localhost:3000.
+   Step 4: Sign in with organizer@vigilai.pro / VSP-mQxYre7DjRLF.
+
+3. FULL ARCHITECTURE & ACCURACY DETAILS
+   See README.md for the complete system diagram, folder/file guide,
+   verified accuracy benchmarks (19/19 checks passing), and security design.
+========================================================================

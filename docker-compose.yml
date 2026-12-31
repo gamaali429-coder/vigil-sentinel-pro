@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_in_env}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    restart: unless-stopped
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+      - "1935:1935"
+      - "8189:8189/udp"
+
+  vision-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile.vision
+    restart: unless-stopped
+    depends_on:
+      - mediamtx
+    environment:
+      VISION_SERVICE_PORT: "8001"
+      VISION_SERVICE_SECRET: ${VISION_SERVICE_SECRET:?Set VISION_SERVICE_SECRET in .env}
+      WORLD_SENTINEL_SECRET: ${WORLD_SENTINEL_SECRET:?Set WORLD_SENTINEL_SECRET in .env}
+      YOLO_WORLD_MODEL: ${YOLO_WORLD_MODEL:-yolo26n.pt}
+      NEXT_APP_URL: http://web:3000
+      MEDIAMTX_WEBRTC_URL: http://mediamtx:8889
+      MEDIAMTX_RTSP_URL: rtsp://mediamtx:8554
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ./world_sentinel_outputs:/app/world_sentinel_outputs
+      - ./config:/app/config:ro
+      - ./logs:/app/logs
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      vision-bridge:
+        condition: service_started
+      mediamtx:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-changeme_in_env}@postgres:5432/app_db
+      VAULT_KEY: ${VAULT_KEY:?Set VAULT_KEY in .env}
+      WORLD_SENTINEL_SECRET: ${WORLD_SENTINEL_SECRET:?Set WORLD_SENTINEL_SECRET in .env}
+      VISION_SERVICE_URL: http://vision-bridge:8001
+      VISION_SERVICE_SECRET: ${VISION_SERVICE_SECRET:?Set VISION_SERVICE_SECRET in .env}
+      MEDIAMTX_WEBRTC_URL: http://mediamtx:8889
+    ports:
+      - "3000:3000"
+
+  minio:
+    image: minio/minio:latest
+    profiles: ["s3"]
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-vigilminio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  pg_data:
+  minio_data:

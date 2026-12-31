@@ -1,0 +1,120 @@
+{
+  "version": "2.0.0",
+  "ontology": "AudioSet-527 + Open-Vocabulary LAION CLAP",
+  "description": "Complete 8-Domain Global Sound Taxonomy, severities, spectral hints & multilingual emergency keyword watchlist for Vigil Sentinel Pro.",
+  "emergency_keywords": [
+    "help", "fire", "bachao", "aag", "chor", "emergency", "leak", "stop", "police",
+    "intruder", "ambulance", "danger", "smoke", "gun", "knife", "najda", "hariq",
+    "evacuate", "gas", "explosion", "attack"
+  ],
+  "default_clap_prompts": [
+    "gunshot",
+    "glass breaking",
+    "person screaming",
+    "fire alarm siren",
+    "gas leak hissing",
+    "propane tank hissing",
+    "forklift reverse alarm",
+    "drone rotor buzzing",
+    "metal grinding fault",
+    "window forced open",
+    "car crash collision",
+    "tire screeching",
+    "dog barking",
+    "thunderclap",
+    "baby crying",
+    "icu ventilator alarm"
+  ],
+  "domains": {
+    "security_violence": {
+      "label": "Security, Crime, Violence & Intrusion",
+      "default_severity": "CRITICAL",
+      "color": "#ef4444",
+      "classes": [
+        "gunshot", "gunfire burst", "machine gun", "explosion", "blast", "glass shattering",
+        "glass breaking", "forced door kicking", "door prying", "screaming", "shrieking",
+        "fighting", "slapping", "heavy thud", "aggressive shouting", "burglar alarm",
+        "car alarm", "intrusion alarm", "metal sawing at night", "drilling lock", "lock picking",
+        "window forced open", "breaking wood"
+      ]
+    },
+    "fire_hazmat_safety": {
+      "label": "Fire, Chemical, Hazmat & Workplace Safety",
+      "default_severity": "CRITICAL",
+      "color": "#f97316",
+      "classes": [
+        "fire alarm", "smoke detector siren", "fire crackling", "fire roaring",
+        "gas leak hissing", "steam leak hissing", "chemical leak hissing", "propane tank hissing",
+        "electrical arcing", "sparking short circuit", "structural cracking", "collapse",
+        "heavy object crash", "evacuation siren", "machinery emergency stop", "pressure valve hiss"
+      ]
+    },
+    "traffic_vehicles_drones": {
+      "label": "Traffic, Roadway, Vehicles & Aerial/Drones",
+      "default_severity": "HIGH",
+      "color": "#06b6d4",
+      "classes": [
+        "car crash", "vehicle collision", "tire screeching", "skidding", "aggressive honking",
+        "car horn", "ambulance siren", "police siren", "fire truck siren", "engine revving",
+        "engine backfire", "train horn", "railway horn", "motorcycle exhaust", "truck air brake",
+        "forklift reverse beep", "forklift reverse alarm", "drone rotor buzzing", "quadcopter",
+        "helicopter", "low flying aircraft"
+      ]
+    },
+    "human_distress_medical": {
+      "label": "Human Distress, Medical & Crowd Behavior",
+      "default_severity": "HIGH",
+      "color": "#ec4899",
+      "classes": [
+        "crying", "sobbing", "infant crying", "baby wailing", "coughing", "wheezing",
+        "choking", "gasping", "groaning in pain", "body fall thud", "help call",
+        "crowd panic", "stampede", "loud argument", "whispering", "after hours footsteps",
+        "door knocking", "running footsteps", "speech"
+      ]
+    },
+    "animals_wildlife": {
+      "label": "Global Animals & Wildlife Bioacoustics",
+      "default_severity": "WARNING",
+      "color": "#10b981",
+      "classes": [
+        "dog barking", "dog growling", "dog howling", "cat meowing", "cattle mooing",
+        "cow", "buffalo", "goat bleating", "sheep", "horse neighing", "donkey braying",
+        "rooster crowing", "chicken clucking", "crow cawing", "eagle screech", "owl hooting",
+        "parrot", "seagull", "pigeon cooing", "lion roaring", "wolf howling", "bear growl",
+        "monkey screech", "snake rattling", "snake hissing", "frog croaking",
+        "bee buzzing", "wasp swarm", "mosquito", "rodent scratching"
+      ]
+    },
+    "weather_disasters": {
+      "label": "Extreme Weather, Nature & Natural Disasters",
+      "default_severity": "HIGH",
+      "color": "#38bdf8",
+      "classes": [
+        "thunderclap", "thunder", "lightning crack", "heavy rain", "downpour",
+        "hail impact", "gale wind howling", "storm wind", "tornado rumble",
+        "earthquake low rumble", "flash flood rushing water", "landslide rumble", "falling tree"
+      ]
+    },
+    "commercial_industrial_ops": {
+      "label": "Commercial, Industrial, Medical & Office Operations",
+      "default_severity": "INFO",
+      "color": "#a855f7",
+      "classes": [
+        "hospital patient monitor beep", "icu ventilator alarm", "kitchen sizzling",
+        "smoke hood fan", "kitchen timer", "shattering plates", "cash register beep",
+        "eas theft gate beep", "water pipe leak dripping", "hvac strain", "compressor fault",
+        "server room fan whine", "ups battery alarm", "doorbell", "phone ringing",
+        "printer", "paper shredder", "metal grinding fault", "bearing squeal", "machinery knock"
+      ]
+    },
+    "audio_cyber_tamper": {
+      "label": "Audio Tampering & Acoustic Cyber Attacks",
+      "default_severity": "CRITICAL",
+      "color": "#eab308",
+      "classes": [
+        "microphone muted or cut", "white noise jamming", "ultrasonic jammer spike",
+        "recorded audio replay", "speaker playback loop", "synthetic ai voice clone"
+      ]
+    }
+  }
+}

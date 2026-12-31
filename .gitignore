@@ -1,0 +1,31 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+dist/
+tsconfig.tsbuildinfo
+
+# Python Virtual Environments & Bytecode
+.venv/
+.venv312/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets & Local State
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+certs/
+certificates/
+
+# Large Model Weights, Outputs & Archives
+*.pt
+*.onnx
+*.zip
+*.log
+logs/
+world_sentinel_outputs/
+presentation/

@@ -1,0 +1,109 @@
+{
+  "version": "2.0.0",
+  "description": "Global multi-domain open-vocabulary configuration for Vigil Sentinel Pro (Animals, Retail Products, Tech/Hardware Plugins, Vehicles, PPE, Hazmat & 200+ Workforce Roles).",
+  "category_colors": {
+    "person": { "hex": "#3b82f6", "bgr": [246, 130, 59], "label": "Identified Person" },
+    "animal": { "hex": "#10b981", "bgr": [129, 185, 16], "label": "Animal / Wildlife" },
+    "product": { "hex": "#f59e0b", "bgr": [11, 158, 245], "label": "Commercial Product" },
+    "hardware_tech": { "hex": "#a855f7", "bgr": [247, 85, 168], "label": "Hardware / Tech" },
+    "vehicle": { "hex": "#06b6d4", "bgr": [212, 182, 6], "label": "Vehicle" },
+    "tool": { "hex": "#eab308", "bgr": [8, 179, 234], "label": "Tool / Safety Gear" },
+    "hazmat": { "hex": "#f97316", "bgr": [22, 115, 249], "label": "Hazmat / Security Threat" },
+    "unknown": { "hex": "#ef4444", "bgr": [68, 68, 239], "label": "Unknown / Alert" }
+  },
+  "categories": {
+    "animals": {
+      "label": "Global Fauna & Animals",
+      "color_key": "animal",
+      "groups": {
+        "domestic_livestock": [
+          "dog", "cat", "cow", "buffalo", "goat", "sheep", "horse", "donkey", "camel", "rabbit", "chicken", "duck"
+        ],
+        "wildlife_predators": [
+          "lion", "tiger", "leopard", "cheetah", "elephant", "bear", "wolf", "fox", "deer",
+          "giraffe", "zebra", "monkey", "gorilla", "kangaroo", "panda", "squirrel"
+        ],
+        "birds": [
+          "eagle", "hawk", "crow", "pigeon", "sparrow", "parrot", "peacock", "owl", "ostrich", "penguin"
+        ],
+        "reptiles_marine_pests": [
+          "snake", "lizard", "crocodile", "turtle", "frog", "gecko", "fish", "shark", "dolphin", "whale",
+          "octopus", "crab", "rat", "mouse", "rodent", "bee", "butterfly", "spider", "ant"
+        ]
+      }
+    },
+    "products": {
+      "label": "Commercial Products & Inventory",
+      "color_key": "product",
+      "groups": {
+        "food_beverage": [
+          "food", "groceries", "beverage", "bottle", "water bottle", "pepsi bottle", "can", "cup",
+          "plate", "snack", "dairy", "bread", "fruit", "vegetable", "coffee cup", "packaged meal"
+        ],
+        "retail_warehouse": [
+          "cosmetics", "skincare", "medicine", "pharmaceutical box", "cleaning supplies", "clothing",
+          "shoes", "bag", "handbag", "watch", "jewelry", "stationery", "book", "furniture",
+          "kitchenware", "barcode package", "qr label", "retail box", "warehouse pallet", "shipping crate"
+        ]
+      }
+    },
+    "hardware_tech": {
+      "label": "Technology, Electronics & Alternative Hardware Plugins",
+      "color_key": "hardware_tech",
+      "groups": {
+        "computing_mobile": [
+          "laptop", "desktop computer", "server rack", "server", "monitor", "keyboard", "mouse",
+          "smartphone", "mobile phone", "tablet", "smartwatch", "projector", "printer", "scanner", "pos terminal"
+        ],
+        "networking_biometrics": [
+          "router", "modem", "network switch", "cctv camera", "ptz camera", "ip camera", "drone",
+          "biometric scanner", "rfid reader", "smart home hub", "microphone", "speaker", "headphones", "earbuds"
+        ],
+        "embedded_power_medical": [
+          "arduino", "raspberry pi", "raspberry pi 5", "esp32", "graphics card", "gpu", "cpu",
+          "ram stick", "ssd", "hdd", "motherboard", "power supply", "ups battery", "usb hub",
+          "adapter", "charger", "power bank", "hdmi cable", "usb-c cable", "ethernet cable",
+          "sensor", "solar inverter", "solar panel", "battery", "medical device", "lab instrument"
+        ]
+      }
+    },
+    "vehicles_tools": {
+      "label": "Vehicles, PPE, Tools & Security Threats",
+      "color_key": "vehicle",
+      "groups": {
+        "vehicles": [
+          "car", "motorcycle", "bicycle", "bus", "truck", "van", "rickshaw", "scooter",
+          "forklift", "crane", "ambulance", "tractor", "license plate"
+        ],
+        "ppe_safety": [
+          "hard hat", "safety helmet", "high-vis vest", "safety glasses", "goggles", "safety gloves",
+          "nitrile gloves", "safety boots", "face mask", "respirator", "fall harness", "lab coat",
+          "hairnet", "hazmat suit", "apron", "ear protection", "fire extinguisher"
+        ],
+        "tools_general": [
+          "hammer", "screwdriver", "wrench", "drill", "door", "keys", "backpack", "wallet", "umbrella", "id badge"
+        ],
+        "hazmat_threats": [
+          "chemical drum", "gas cylinder", "chemical spill", "liquid leak", "fire", "smoke",
+          "weapon", "knife", "unattended bag", "nfpa label", "ghs hazard label"
+        ]
+      }
+    }
+  },
+  "taxonomy_ref": "config/institutions_taxonomy.json",
+  "workplace_roles": [
+    "Student", "Undergraduate Student", "Postgraduate/PhD Student", "Professor", "Lecturer", "Dean", "HOD", "Lab Assistant",
+    "CEO/Founder", "Managing Director", "Project Manager", "Team Lead", "Software Engineer", "AI/Data Scientist", "HR Manager",
+    "Medical Director", "Surgeon", "Specialist Doctor", "Nurse", "Pharmacist", "Lab Technician", "Paramedic/EMT",
+    "Plant Manager", "Production Supervisor", "Safety Officer (HSE)", "CNC/Machine Operator", "Assembly Line Worker", "Welder", "Chemical Handler",
+    "Executive Chef", "Sous Chef", "Line Cook", "Barista", "Waiter/Server", "Cashier", "Housekeeping",
+    "Store Manager", "Sales Associate", "Loss-Prevention/Security Guard", "Inventory/Stock Clerk", "Customer/Shopper",
+    "Site Director", "Civil/Structural Engineer", "HSE Inspector", "Heavy Equipment Operator", "Electrician", "Scaffolder",
+    "Warehouse Manager", "Forklift Driver", "Dock Loader", "Fleet Manager", "Courier Agent",
+    "Branch Manager", "Teller/Cashier", "Armed Security Guard", "Officer", "Inspector", "Firefighter",
+    "Farm Manager", "Agronomist", "Veterinarian", "Station Master", "Traffic Controller", "Ground Crew",
+    "Principal Scientist", "Chemist", "Microbiologist", "Cleanroom Technician", "Hazmat Specialist",
+    "NOC Engineer", "Systems Administrator", "Network Technician", "Society Admin", "Resident/Owner", "Gate Guard",
+    "Event Organizer", "VIP/Speaker", "Master Mechanic", "Field Coordinator", "Relief Worker", "Visitor"
+  ]
+}
