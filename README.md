@@ -209,6 +209,9 @@ You can test the **Python AI Vision Engine (`YOLO26` + `InsightFace ArcFace` + `
 > **Note:** Google Colab runs the **Python AI Vision Engine** interactively in the cloud. For the full **Next.js 16 web UI + PostgreSQL 16 database + live laptop/phone QR camera wall**, use Section 6 (`setup-evaluation.bat` → `start-evaluation.bat`).
 
 
+
+> **100% Free $0 24/7 Cloud Hosting (No Credit Card):** See [`DEPLOY-FREE-24x7.md`](./DEPLOY-FREE-24x7.md) for the exact plug-and-play **Vercel + Neon + Hugging Face Spaces (16 GB RAM)** setup (`Dockerfile.hf`, `vercel.json`, `scripts/init-cloud-db.mjs`).
+
 ### 6C. Live 24/7 Cloud Website (Stays ON Even When Laptop & Internet Are OFF)
 
 To give your Sir a real **`https://...`** website link that stays online **24/7 even when your IDE, Wi-Fi, and laptop are shut down**, deploy directly with the included [`render.yaml`](./render.yaml) blueprint:

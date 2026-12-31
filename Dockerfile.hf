@@ -1,0 +1,32 @@
+# Vigil Sentinel Pro — Python Vision Bridge for Hugging Face Spaces (Free 16 GB RAM Docker)
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/tmp \
+    YOLO_CONFIG_DIR=/tmp/ultralytics \
+    INSIGHTFACE_HOME=/tmp/insightface \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    TORCH_HOME=/tmp/torch \
+    PORT=7860
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 libglib2.0-0 ffmpeg && \
+    rm -rf /var/lib/apt/lists/*
+
+# Hugging Face Spaces runs containers as non-root UID 1000
+RUN useradd -m -u 1000 appuser && mkdir -p /app /tmp/ultralytics /tmp/insightface /tmp/matplotlib /tmp/torch && \
+    chown -R 1000:1000 /app /tmp/ultralytics /tmp/insightface /tmp/matplotlib /tmp/torch
+
+WORKDIR /app
+
+COPY --chown=1000:1000 vision_service/requirements.txt ./vision_service/requirements.txt
+RUN pip install --no-cache-dir -r vision_service/requirements.txt
+
+COPY --chown=1000:1000 vision_service ./vision_service
+COPY --chown=1000:1000 config ./config
+
+USER 1000
+EXPOSE 7860
+
+CMD ["python", "vision_service/vision_bridge_server.py", "--host", "0.0.0.0", "--port", "7860"]
