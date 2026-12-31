@@ -1,6 +1,7 @@
 # Vigil Sentinel Pro — Real-Time Multi-Camera AI Vision, Face Recognition, Attendance & PPE Safety Platform
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gamaali429-coder/vigil-sentinel-pro/blob/main/colab/Vigil_Sentinel_Pro_Colab.ipynb)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/gamaali429-coder/vigil-sentinel-pro)
 
 > **Academic Grading & Supervisor Evaluation Repository**  
 > **Forensic Watermark ID:** `VSP-GRADE-AEE022B490F5` | **Release Timestamp (UTC):** `2026-12-31T16:08:15Z`  
@@ -206,6 +207,35 @@ You can test the **Python AI Vision Engine (`YOLO26` + `InsightFace ArcFace` + `
    - **Cell 6** starts the FastAPI Vision Bridge on port `8001` and verifies `GET /health` returns `200 OK`.
 
 > **Note:** Google Colab runs the **Python AI Vision Engine** interactively in the cloud. For the full **Next.js 16 web UI + PostgreSQL 16 database + live laptop/phone QR camera wall**, use Section 6 (`setup-evaluation.bat` → `start-evaluation.bat`).
+
+
+### 6C. Live 24/7 Cloud Website (Stays ON Even When Laptop & Internet Are OFF)
+
+To give your Sir a real **`https://...`** website link that stays online **24/7 even when your IDE, Wi-Fi, and laptop are shut down**, deploy directly with the included [`render.yaml`](./render.yaml) blueprint:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/gamaali429-coder/vigil-sentinel-pro)
+
+1. Click **Deploy to Render** above (or go to https://dashboard.render.com → **New → Blueprint** and select `gamaali429-coder/vigil-sentinel-pro`).
+2. Click **Apply** — Render automatically builds and starts:
+   - `vigil-db` (PostgreSQL `app_db`)
+   - `vigil-vision-bridge` (`Dockerfile.vision`, Python 3.12 YOLO26 + InsightFace on port `8001`)
+   - `vigil-sentinel-web` (`Dockerfile.web`, Next.js 16 production server — auto-pushes DB schema and seeds the Control-only account `organizer@vigilai.pro`)
+3. Copy the live `https://vigil-sentinel-web.onrender.com` URL and share it with your Sir alongside the Control credentials in Section 7.
+
+#### Turn the Live Website ON or OFF Anytime (Instant Control)
+- **From Browser (1 click):** Open Render Dashboard → `vigil-sentinel-web` → **Settings → Suspend Service** (shuts it OFF immediately) or **Resume Service** (brings it back ONLINE).
+- **From Terminal (`scripts/cloud-control.ps1`):**
+  ```powershell
+  # Check status
+  .\scripts\cloud-control.ps1 -Action status
+  # Shut website OFF immediately
+  .\scripts\cloud-control.ps1 -Action off
+  # Bring website back ONLINE 24/7
+  .\scripts\cloud-control.ps1 -Action on
+  ```
+- **Quick Temporary Laptop Tunnel:** While your laptop IS on, double-click `scripts\live-tunnel.bat` (`Ctrl+C` turns it OFF immediately).
+
+> *Free cloud tier note:* Render free web services may sleep after ~15 minutes of inactivity and wake automatically (~30–60s) on the first visit; for instant zero-sleep 24/7 inference with zero cold-starts, upgrade the web + bridge services to a paid Starter/Standard instance.
 
 ---
 

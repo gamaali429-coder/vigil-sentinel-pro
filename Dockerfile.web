@@ -1,0 +1,15 @@
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+ENV DATABASE_URL=postgresql://placeholder:placeholder@127.0.0.1:5432/app_db
+RUN npm run build
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3000
+COPY --from=builder /app ./
+EXPOSE 3000
+CMD ["sh", "-c", "npx drizzle-kit push --force && (node scripts/seed-eval-account.mjs || true) && npx next start -H 0.0.0.0 -p ${PORT:-3000}"]

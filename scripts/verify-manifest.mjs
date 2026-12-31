@@ -11,7 +11,12 @@ const TEXT_EXTS = new Set([
 
 function isTextFile(relPath) {
   const base = path.basename(relPath).toLowerCase();
-  if (base === ".gitignore" || base === ".gitattributes" || base === ".env.example") return true;
+  if (
+    base === ".gitignore" ||
+    base === ".gitattributes" ||
+    base === ".env.example" ||
+    base.startsWith("dockerfile.")
+  ) return true;
   return TEXT_EXTS.has(path.extname(base).toLowerCase());
 }
 

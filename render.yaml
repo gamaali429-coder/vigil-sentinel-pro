@@ -1,0 +1,61 @@
+# Vigil Sentinel Pro — 24/7 Cloud Deployment Blueprint (Render.com)
+# Stays live even when your IDE, internet, and laptop are completely turned OFF.
+# Suspend/Resume anytime from Render Dashboard OR with scripts/cloud-control.ps1.
+
+databases:
+  - name: vigil-db
+    databaseName: app_db
+    user: postgres
+    plan: free
+
+services:
+  - type: web
+    name: vigil-vision-bridge
+    runtime: docker
+    dockerfilePath: ./Dockerfile.vision
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: VISION_SERVICE_PORT
+        value: "8001"
+      - key: YOLO_WORLD_MODEL
+        value: yolo26n.pt
+      - key: VISION_SERVICE_SECRET
+        generateValue: true
+      - key: WORLD_SENTINEL_SECRET
+        generateValue: true
+
+  - type: web
+    name: vigil-sentinel-web
+    runtime: docker
+    dockerfilePath: ./Dockerfile.web
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: DISABLE_QUICK_DEMO_LOGIN
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vigil-db
+          property: connectionString
+      - key: VISION_SERVICE_URL
+        fromService:
+          type: web
+          name: vigil-vision-bridge
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: VISION_SERVICE_SECRET
+        fromService:
+          type: web
+          name: vigil-vision-bridge
+          envVarKey: VISION_SERVICE_SECRET
+      - key: WORLD_SENTINEL_SECRET
+        fromService:
+          type: web
+          name: vigil-vision-bridge
+          envVarKey: WORLD_SENTINEL_SECRET
+      - key: VAULT_KEY
+        generateValue: true
