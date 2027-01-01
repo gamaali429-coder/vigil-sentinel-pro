@@ -9,13 +9,14 @@ if errorlevel 1 (
   pause
   exit /b 5
 )
-set DISABLE_QUICK_DEMO_LOGIN=true
 echo.
-echo  Open in browser : http://localhost:3000
-echo  Control Email   : organizer@vigilai.pro
-echo  Control Password: VSP-mQxYre7DjRLF
-echo  Access Scope    : Control Role Only (Admin Quick Login Disabled)
-echo  Watermark ID    : VSP-GRADE-AEE022B490F5
+echo  Open in browser  : http://localhost:3000
+echo  Control Email    : organizer@vigilai.pro
+echo  Control Password : VSP-mQxYre7DjRLF
+echo  View Email       : viewer@vigilai.pro
+echo  View Password    : VSP-kR7nP2wX9qLm
+echo  Access Scope     : Control & View Roles Only (Admin Excluded)
+echo  Watermark ID     : VSP-GRADE-AEE022B490F5
 echo.
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\start-vigil.ps1" -Mode http
 pause

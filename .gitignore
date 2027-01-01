@@ -28,4 +28,5 @@ certificates/
 *.log
 logs/
 world_sentinel_outputs/
+backups/
 presentation/

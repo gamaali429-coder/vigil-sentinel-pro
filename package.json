@@ -9,7 +9,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "backup": "node scripts/backup-system.mjs",
+    "backup:verify": "node scripts/restore-backup.mjs --verify-only",
+    "verify": "node scripts/verify-manifest.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",

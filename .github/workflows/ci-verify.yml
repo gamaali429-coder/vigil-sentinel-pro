@@ -1,0 +1,74 @@
+name: Vigil Sentinel Pro CI Verification
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify SHA-256 integrity manifest
+        run: node scripts/verify-manifest.mjs
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Compile Python Vision Bridge modules
+        run: python -m compileall -q vision_service
+
+      - name: Validate Colab notebook JSON & Python AST
+        run: |
+          python - <<'EOF'
+          import ast, json, pathlib
+          nb = json.loads(pathlib.Path("colab/Vigil_Sentinel_Pro_Colab.ipynb").read_text(encoding="utf-8"))
+          code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
+          assert len(code_cells) >= 1, "Expected code cells in Colab notebook"
+          for cell in code_cells:
+              src = "".join(cell.get("source", []))
+              clean = [ln if not ln.lstrip().startswith(("!", "%")) else "pass" for ln in src.splitlines()]
+              ast.parse("\n".join(clean))
+          print(f"Colab notebook OK: {len(nb['cells'])} cells ({len(code_cells)} code cells)")
+          EOF
+
+      - name: Security scan (no leaked Admin credentials)
+        run: |
+          python - <<'EOF'
+          import pathlib
+          forbidden = ["admin@vigilai.pro", "Admin@2026"]
+          hits = []
+          for f in pathlib.Path(".").rglob("*"):
+              if not f.is_file():
+                  continue
+              s = f.as_posix()
+              if s.startswith((".git/", "node_modules/", ".next/", ".github/")):
+                  continue
+              if f.suffix.lower() in {".png", ".jpg", ".jpeg", ".ico", ".zip", ".woff2"}:
+                  continue
+              txt = f.read_text(encoding="utf-8", errors="ignore")
+              for needle in forbidden:
+                  if needle in txt:
+                      hits.append((s, needle))
+          if hits:
+              raise SystemExit(f"Forbidden strings found: {hits}")
+          print("Security scan OK: 0 leaked Admin credentials.")
+          EOF

@@ -206,7 +206,7 @@ export default function LoginForm() {
   }
 
   const quickSignIn = useCallback(
-    async (role: "admin" | "organizer" | "viewer") => {
+    async (role: "organizer" | "viewer") => {
       if (pending || signedIn) return;
       setPending(true);
       setError(null);
@@ -219,7 +219,7 @@ export default function LoginForm() {
         });
         const payload = (await res.json().catch(() => ({}))) as { error?: string };
         if (!res.ok) {
-          setError(payload.error || "Quick demo login failed.");
+          setError(payload.error || "Quick evaluation login failed.");
           setPending(false);
           return;
         }
@@ -553,42 +553,35 @@ export default function LoginForm() {
             <div className="mt-4 rounded-xl border border-cyan-400/25 bg-cyan-500/8 p-3">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-bold text-cyan-300">
-                  Quick Demo Login (1-Click Presentation Access)
+                  Evaluation Access (Control &amp; View Only)
                 </p>
                 <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 text-[9.5px] font-semibold text-cyan-200">
-                  No Lockout
+                  2 Roles
                 </span>
               </div>
               <p className="mt-1 text-[10px] leading-relaxed text-muted">
-                Instantly sign in as a seeded presentation account backed by PostgreSQL sessions:
+                Sign in with 1 click or enter either evaluation account below. Full-Access Administration is excluded from this evaluation build.
               </p>
-              <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-3">
-                <button
-                  type="button"
-                  disabled={pending || signedIn}
-                  onClick={() => void quickSignIn("admin")}
-                  className="rounded-lg border border-emerald-400/40 bg-emerald-500/12 px-2.5 py-2 text-left transition hover:bg-emerald-500/22 disabled:opacity-50"
-                >
-                  <p className="text-[11px] font-bold text-emerald-300">Controller</p>
-                  <p className="truncate font-mono text-[9.5px] text-faint">admin@vigilai.pro</p>
-                </button>
+              <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <button
                   type="button"
                   disabled={pending || signedIn}
                   onClick={() => void quickSignIn("organizer")}
-                  className="rounded-lg border border-cyan-400/40 bg-cyan-500/12 px-2.5 py-2 text-left transition hover:bg-cyan-500/22 disabled:opacity-50"
+                  className="rounded-lg border border-cyan-400/40 bg-cyan-500/12 px-3 py-2 text-left transition hover:bg-cyan-500/22 disabled:opacity-50"
                 >
-                  <p className="text-[11px] font-bold text-cyan-300">Organizer</p>
+                  <p className="text-[11px] font-bold text-cyan-300">Control Role</p>
                   <p className="truncate font-mono text-[9.5px] text-faint">organizer@vigilai.pro</p>
+                  <p className="mt-0.5 text-[9.5px] text-muted">Live Cameras, Detection, Attendance, PPE &amp; Exports</p>
                 </button>
                 <button
                   type="button"
                   disabled={pending || signedIn}
                   onClick={() => void quickSignIn("viewer")}
-                  className="rounded-lg border border-amber-400/40 bg-amber-500/12 px-2.5 py-2 text-left transition hover:bg-amber-500/22 disabled:opacity-50"
+                  className="rounded-lg border border-amber-400/40 bg-amber-500/12 px-3 py-2 text-left transition hover:bg-amber-500/22 disabled:opacity-50"
                 >
-                  <p className="text-[11px] font-bold text-amber-300">Viewer</p>
+                  <p className="text-[11px] font-bold text-amber-300">View Role</p>
                   <p className="truncate font-mono text-[9.5px] text-faint">viewer@vigilai.pro</p>
+                  <p className="mt-0.5 text-[9.5px] text-muted">Read-Only Monitoring &amp; Reports</p>
                 </button>
               </div>
             </div>

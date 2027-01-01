@@ -11,34 +11,41 @@ import { findWorkspace } from "@/lib/workspaces";
 export const dynamic = "force-dynamic";
 
 const quickLoginSchema = z.object({
-  role: z.enum(["admin", "organizer", "viewer"]),
+  role: z.enum(["organizer", "viewer"]),
   workspace: z.string().max(32).optional().default(""),
 });
 
-const DEFAULT_EMAIL_BY_ROLE: Record<"admin" | "organizer" | "viewer", string> = {
-  admin: "admin@vigilai.pro",
+const DEFAULT_EMAIL_BY_ROLE: Record<"organizer" | "viewer", string> = {
   organizer: "organizer@vigilai.pro",
   viewer: "viewer@vigilai.pro",
 };
 
 /**
- * 1-Click Quick Demo Login for live presentations.
- * Set DISABLE_QUICK_DEMO_LOGIN=true in .env to disable in hardened deployments.
+ * 1-Click Evaluation Login strictly limited to Control (organizer) and View (viewer) roles.
+ * Full-Access Administration login is permanently blocked in this evaluation build.
+ * Set DISABLE_QUICK_DEMO_LOGIN=true in .env to disable even Control/View quick buttons.
  */
 export async function POST(request: Request) {
   try {
     if (process.env.DISABLE_QUICK_DEMO_LOGIN === "true") {
       return NextResponse.json(
-        { error: "Quick Demo Login is disabled by administrator configuration." },
+        { error: "Quick Evaluation Login is disabled by configuration." },
         { status: 403 },
       );
     }
 
     await ensureSeeded();
     const rawBody = await request.json().catch(() => null);
+    if (rawBody && typeof rawBody === "object" && (rawBody as { role?: unknown }).role === "admin") {
+      return NextResponse.json(
+        { error: "Administrator access is permanently disabled in this evaluation build." },
+        { status: 403 },
+      );
+    }
+
     const parsed = quickLoginSchema.safeParse(rawBody);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Select a valid demo role." }, { status: 400 });
+      return NextResponse.json({ error: "Select a valid evaluation role (Control or View)." }, { status: 400 });
     }
 
     const { role, workspace: wsId } = parsed.data;

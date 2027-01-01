@@ -54,7 +54,7 @@ def main() -> None:
     login_req = urllib.request.Request(
         f"{NEXT_BASE}/api/auth/login",
         data=json.dumps({
-            "email": os.environ.get("TEST_ADMIN_EMAIL", "admin@vigilai.pro"),
+            "email": os.environ.get("TEST_ADMIN_EMAIL", "organizer@vigilai.pro"),
             "password": os.environ.get("TEST_ADMIN_PASSWORD", ""),
         }).encode(),
         headers={"Content-Type": "application/json"},

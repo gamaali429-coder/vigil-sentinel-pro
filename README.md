@@ -1,30 +1,167 @@
 # Vigil Sentinel Pro — Real-Time Multi-Camera AI Vision, Face Recognition, Attendance & PPE Safety Platform
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gamaali429-coder/vigil-sentinel-pro/blob/main/colab/Vigil_Sentinel_Pro_Colab.ipynb)
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/gamaali429-coder/vigil-sentinel-pro)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-vigil--sentinel--pro-181717?logo=github)](https://github.com/gamaali429-coder/vigil-sentinel-pro)
 
 > **Academic Grading & Supervisor Evaluation Repository**  
-> **Forensic Watermark ID:** `VSP-GRADE-AEE022B490F5` | **Release Timestamp (UTC):** `2026-12-31T16:08:15Z`  
+> **Forensic Watermark ID:** `VSP-GRADE-AEE022B490F5`  
 > **License:** Proprietary — All Rights Reserved (see [`PROPRIETARY_LICENSE_AND_RESTRICTIONS.txt`](./PROPRIETARY_LICENSE_AND_RESTRICTIONS.txt))
 
 ---
 
-## 1. Project Definition & Overview
+## 1. Project Overview
 
-**Vigil Sentinel Pro** is a full-stack, real-time artificial intelligence video analytics, workplace safety (PPE), automated attendance, and forensic evidence platform engineered for universities, offices, laboratories, factories, and multi-site operations.
+**Vigil Sentinel Pro** is a full-stack, real-time AI video analytics, workplace safety (PPE), automated attendance, and forensic evidence platform built for universities, offices, laboratories, factories, and multi-site operations.
 
-It combines a **Next.js 16 (React 19 + TypeScript + Tailwind CSS v4)** web command center backed by **PostgreSQL 16 + Drizzle ORM** with a dedicated **Python 3.12 FastAPI AI Vision Engine (`vision_service/`)** powered by **YOLO26**, **YOLO-World (open-vocabulary)**, **InsightFace ArcFace (`buffalo_l` 512-D)**, and **ONNX Runtime (CPU-optimized)** — running **zero fake or mocked detections**.
+It combines:
+- **Frontend & API Server:** Next.js 16 (React 19 + TypeScript + Tailwind CSS v4)
+- **Database:** PostgreSQL 16 + Drizzle ORM with connection pooling, automatic SSL detection for cloud databases, and transient retry handling
+- **AI Vision Engine:** Python 3.12 FastAPI Vision Bridge (`vision_service/`) running **YOLO26**, **YOLO-World (open-vocabulary)**, **InsightFace ArcFace (`buffalo_l` 512-D)**, and **ONNX Runtime (CPU-optimized)** — **zero fake or mocked detections**
 
-### Key Problems Solved
-- **Manual Roll-Call & Attendance Errors** → Automated face recognition across live cameras with `Present`, `Late`, and `Absent` tracking across 5 groups (`Students`, `Office`, `Workplace`, `Restaurant`, `Visitors`).
-- **Silent PPE & Policy Violations** → Live helmet/vest/mask/phone compliance percentages with responsible `"Possible Violation — Needs Review"` alerts.
-- **Unreliable Single-Camera Demos** → Concurrent multi-camera wall combining laptop webcams, USB cameras, multiple mobile phones (via HTTPS QR code), and IP/RTSP/ONVIF CCTV streams simultaneously.
-- **Lost Video Evidence on Disconnects** → Fail-safe **7-shot SHA-256 photo burst** captured first, plus a **24/7 continuous rolling video buffer** that flushes partial clips cleanly even if a stream drops.
-- **High False-Positive Rates** → Built-in **7-Layer Realism Filter** with live `Raw → Shown` diagnostics to eliminate microscopic noise, static fixture false hits, and off-angle drops.
+### Key Capabilities
+- **Automated Multi-Group Attendance:** Face recognition across live cameras with `Present`, `Late`, and `Absent` tracking across 5 groups (`Students`, `Office`, `Workplace`, `Restaurant`, `Visitors`), plus real PDF, Excel (`.xlsx`), and CSV exports.
+- **PPE & Safety Compliance:** Live helmet, vest, mask, and policy compliance percentages with responsible `"Possible Violation — Needs Review"` alerts.
+- **Concurrent Multi-Camera Wall:** Laptop webcams, USB cameras, multiple mobile phones (via HTTPS QR code), and IP/RTSP/ONVIF CCTV streams running side by side without disconnecting each other.
+- **Fail-Safe Evidence Capture:** Instant **7-shot SHA-256 photo burst** captured first, plus a **24/7 continuous rolling video buffer** that safely flushes partial clips on disconnect.
+- **7-Layer Anti-False-Positive Realism Filter:** Reports exact `raw_count`, `passed_count`, and `dropped_by_layer` diagnostics live.
+- **Automated Backup & Integrity System:** One-command PostgreSQL + SQLite gallery export (`npm run backup`) with SHA-256 verification (`npm run backup:verify`) and automatic rotation (keeps latest 10 backups).
 
 ---
 
-## 2. System Architecture
+## 2. Where This Project Runs
+
+| Platform | What Runs | Best For |
+| :--- | :--- | :--- |
+| **Antigravity IDE / VS Code / Cursor** *(Windows, macOS, Linux)* | Full stack: Next.js UI + PostgreSQL + Python AI Vision Bridge (`:8001`) + Live Cameras | Complete live evaluation & development (recommended) |
+| **Google Colab** *(Free Cloud CPU/GPU)* | Python AI Vision Engine (YOLO26 + InsightFace + 7-Layer Filter) — **auto-clones this public GitHub repo** | Instant zero-install AI model & photo testing |
+| **Vercel** *(Cloud Web App)* | Next.js 16 web frontend & API routes (connect any PostgreSQL like Neon) | Public shareable website link |
+| **Docker Compose** | Containerized web, database, and vision service | Reproducible container deployment |
+
+---
+
+## 3. Authorized Evaluation Accounts (Control & View Only)
+
+Only two evaluation accounts are included. **Full-Access Administration is completely excluded** and permanently blocked from 1-click quick login on the server.
+
+| Role | Email | Password | Permissions |
+| :--- | :--- | :--- | :--- |
+| **Control** (`organizer`) | `organizer@vigilai.pro` | `VSP-mQxYre7DjRLF` | Live Cameras, Real-Time Detection, Face Recognition, Demographics, Attendance, PPE & Rules, Event Gallery, Exports (PDF / Excel / CSV) |
+| **View** (`viewer`) | `viewer@vigilai.pro` | `VSP-kR7nP2wX9qLm` | Read-Only Live Views, Dashboards, Alerts & Reports |
+
+You can sign in either by typing the email/password above **or** by clicking the **Control Role** / **View Role** evaluation buttons on the sign-in screen.
+
+---
+
+## 4. How to Run in Antigravity IDE / VS Code / Cursor (Complete Commands)
+
+### Prerequisites
+- **Node.js 20+**
+- **Python 3.12** (with `pip`)
+- **PostgreSQL 16** (running locally, or a free cloud Neon PostgreSQL URL)
+
+### Step 1 — Clone & Install Node.js Dependencies
+```bash
+git clone https://github.com/gamaali429-coder/vigil-sentinel-pro.git
+cd vigil-sentinel-pro
+npm install
+```
+
+### Step 2 — Create `.env` & Generate Cryptographic Secrets
+**Windows (PowerShell / CMD):**
+```powershell
+copy .env.example .env
+node scripts/init-secrets.mjs
+```
+**macOS / Linux:**
+```bash
+cp .env.example .env
+node scripts/init-secrets.mjs
+```
+> Edit `DATABASE_URL` inside `.env` if your PostgreSQL username, password, or host differs from `postgresql://postgres:YOUR_PASSWORD@127.0.0.1:5432/app_db`.
+
+### Step 3 — Push Database Schema & Seed Control + View Accounts
+```bash
+npx drizzle-kit push --force
+node scripts/seed-eval-account.mjs
+```
+*(For a cloud Neon/Supabase PostgreSQL URL, you can run both in one step: `node scripts/init-cloud-db.mjs --url "postgresql://..."`.)*
+
+### Step 4 — Install Python 3.12 Vision Bridge Dependencies
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv312
+.\.venv312\Scripts\python.exe -m pip install --upgrade pip
+.\.venv312\Scripts\pip.exe install -r vision_service\requirements.txt
+```
+**macOS / Linux:**
+```bash
+python3 -m venv .venv312
+.venv312/bin/python -m pip install --upgrade pip
+.venv312/bin/pip install -r vision_service/requirements.txt
+```
+
+### Step 5 — Run the Project
+
+#### Option A: Two IDE Terminals (Standard Developer Workflow)
+- **Terminal 1 — Python AI Vision Bridge (`http://127.0.0.1:8001`):**
+  ```powershell
+  # Windows
+  .\.venv312\Scripts\python.exe vision_service\vision_bridge_server.py --host 127.0.0.1 --port 8001
+
+  # macOS / Linux
+  .venv312/bin/python vision_service/vision_bridge_server.py --host 127.0.0.1 --port 8001
+  ```
+- **Terminal 2 — Next.js Web App (`http://localhost:3000`):**
+  ```bash
+  npm run dev
+  ```
+  *(To connect Android/iPhone cameras over local Wi-Fi QR code, run `npm run dev:https` instead so mobile browsers allow HTTPS camera access.)*
+
+#### Option B: One-Command Windows Launch
+```powershell
+npm run start:http
+```
+*(Or double-click `setup-evaluation.bat` once, then `start-evaluation.bat`.)*
+
+Open **`http://localhost:3000`**, click **Allow** for camera access if prompted, and sign in using the **Control** or **View** account from Section 3.
+
+---
+
+## 5. Run in Google Colab (Zero Local Install)
+
+Click the button below to test the real **Python AI Vision Engine (`YOLO26` + `InsightFace ArcFace` + `Demographics` + `7-Layer Realism Filter`)** right in your browser:
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gamaali429-coder/vigil-sentinel-pro/blob/main/colab/Vigil_Sentinel_Pro_Colab.ipynb)
+
+- **Cell 2** installs Python dependencies (`ultralytics`, `insightface`, `onnxruntime`, `fastapi`, `opencv-python-headless`).
+- **Cell 3** automatically clones this public GitHub repository into `/content/vigil-sentinel-pro` (no manual ZIP upload required).
+- **Cell 4** runs `vision_bridge_server.py --selftest` and initializes YOLO26 + InsightFace `buffalo_l`.
+- **Cell 5** runs interactive **1-photo enrolment + group photo recognition, demographics, and `Raw -> Shown` filter stats**.
+- **Cell 6** launches the FastAPI Vision Bridge on port `8001` and verifies `GET /health` returns `200 OK`.
+
+---
+
+## 6. Strong Backup, Restore & Integrity System
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run verify` | Runs `scripts/verify-manifest.mjs` — SHA-256 integrity check across every project file |
+| `npm run backup` | Runs `scripts/backup-system.mjs` — exports all PostgreSQL tables (excluding live `sessions` tokens, `password_hash`, and `totp_secret`) + `universal_gallery.db` + `BACKUP_SHA256.json` with auto-rotation (keeps latest 10 backups) |
+| `npm run backup:verify` | Runs `scripts/restore-backup.mjs --verify-only` — validates every file in the newest backup against `BACKUP_SHA256.json` |
+| `npm run typecheck` | Runs `tsc --noEmit` across the entire TypeScript codebase |
+| `npm run lint` | Runs ESLint checks |
+| `npm run build` | Builds the production Next.js application |
+
+### Health Check Endpoint
+`GET /api/health` returns live JSON status for:
+- PostgreSQL connectivity & latency
+- Python Vision Bridge live probe (`online` with model/device or `standby` with clear reason)
+- Active evaluation role scope (`["organizer", "viewer"]`, `adminExposed: false`)
+- Backup script reference (`scripts/backup-system.mjs`)
+
+---
+
+## 7. System Architecture
 
 ```mermaid
 flowchart LR
@@ -35,7 +172,7 @@ flowchart LR
   subgraph WebServer["Next.js App Server (Port 3000)"]
     API["REST API Routes + Auth/RBAC<br/>(bcrypt + HttpOnly Sessions)"]
     PROXY["HMAC-SHA256 Signed Bridge Proxy<br/>(/api/cameras/bridge, /api/vision/detect)"]
-    DB[("PostgreSQL 16 + Drizzle ORM<br/>(users, cameras, attendance, rules, events)")]
+    DB[("PostgreSQL 16 + Drizzle ORM<br/>(SSL auto-detect + retry pool)")]
   end
 
   subgraph PythonAI["Python 3.12 Vision Bridge (Port 8001)"]
@@ -59,205 +196,59 @@ flowchart LR
 
 ---
 
-## 3. Complete Repository Structure & File Guide
+## 8. Repository Structure
 
 ```text
 vigil-sentinel-pro/
-├── README.md                              # Complete architecture, usage, accuracy & evaluation guide
-├── START-HERE-EVALUATION-GUIDE.txt        # Quick 3-step supervisor guide + Control login
+├── README.md                              # Complete setup, IDE commands, architecture & accounts
+├── START-HERE-EVALUATION-GUIDE.txt        # Quick supervisor evaluation guide (Control & View)
 ├── PROPRIETARY_LICENSE_AND_RESTRICTIONS.txt # Ownership notice & copyright restrictions
-├── MANIFEST_SHA256.json                   # Cryptographic SHA-256 manifest of every file
-├── .env.example                           # Environment template (secrets stripped, Quick Login disabled)
-├── .gitignore                             # Excludes .env, node_modules, .venv*, *.pt, presentation/
-├── .gitattributes                         # Preserves exact file integrity across Git clients
-├── setup-evaluation.bat                   # First-time automated Windows installer (Node + DB + Python)
+├── MANIFEST_SHA256.json                   # SHA-256 integrity manifest of every file
+├── .github/workflows/ci-verify.yml        # Automated GitHub Actions CI verification
+├── .env.example                           # Environment template (secrets stripped)
+├── colab/Vigil_Sentinel_Pro_Colab.ipynb   # Auto-cloning Google Colab AI runner
+├── setup-evaluation.bat                   # First-time automated Windows installer
 ├── start-evaluation.bat                   # Integrity check + dual-service launcher (:8001 + :3000)
-├── docker-compose.yml                     # Optional containerized PostgreSQL / full-stack orchestration
-├── package.json                           # Node.js dependencies & scripts (Next.js 16.5.3, Drizzle)
-├── next.config.ts                         # Next.js security headers (CSP, HSTS, X-Frame-Options)
-├── drizzle.config.ts                      # Drizzle ORM schema push configuration
-├── config/                                # Sector taxonomies & structured JSON definitions
-├── public/                                # PWA manifest icons & static service worker assets
+├── docker-compose.yml                     # Optional containerized deployment
 ├── scripts/
-│   ├── init-secrets.mjs                   # Generates unique cryptographic secrets in .env on first run
-│   ├── start-vigil.ps1                    # Port cleanup (3000/3001/8001), .venv312 launcher & HTTPS fallback
-│   ├── seed-eval-account.mjs              # Activates Control evaluation account (organizer@vigilai.pro)
+│   ├── backup-system.mjs                  # Automated PostgreSQL + gallery DB backup + rotation
+│   ├── restore-backup.mjs                 # SHA-256 backup verifier & restore helper
+│   ├── init-secrets.mjs                   # Generates unique cryptographic secrets in .env
+│   ├── init-cloud-db.mjs                  # Cloud PostgreSQL schema push + Control/View seed
+│   ├── seed-eval-account.mjs              # Seeds Control & View accounts in PostgreSQL
+│   ├── start-vigil.ps1                    # Port cleanup (3000/3001/8001) & dual launcher
 │   └── verify-manifest.mjs                # Line-ending-safe SHA-256 tamper detector
-├── src/
-│   ├── app/
-│   │   ├── page.tsx                       # Main dashboard entry
-│   │   ├── login/                         # Sign-in page & 2FA/recovery flows
-│   │   ├── recognition-test/              # Face recognition accuracy test page
-│   │   ├── mobile-cam/ & cam-join/        # Zero-app mobile phone QR camera client
-│   │   ├── health/                        # Live system diagnostics page
-│   │   └── api/
-│   │       ├── auth/                      # login, logout, me, 2fa, setup, quick-login (disabled in eval)
-│   │       ├── cameras/                   # CRUD, /bridge proxy, /stream/[id], bulk, ONVIF, phone-room
-│   │       ├── vision/detect/             # Frame inference proxy forwarding filterStats & frameSize
-│   │       ├── attendance/                # Logs, pro rules, schedules & PDF/XLSX/CSV exports
-│   │       ├── event-captures/            # 7-shot captures with actionTag, timestamp, single/batch delete
-│   │       ├── universal/[...path]/       # Signed proxy to Python Vision Bridge endpoints
-│   │       └── uploads/chunked/           # Resumable chunked uploads up to 2 GB
-│   ├── components/
-│   │   ├── SentinelAppShell.tsx           # Left navigation, Simple/Advanced switch, AI Engine heartbeat
-│   │   ├── SimultaneousCameraWall.tsx     # Concurrent multi-camera grid, canvas overlay, diagnostic strip
-│   │   ├── YoloWorldLiveView.tsx          # Single-cam HUD, WBF ensemble toolbar, open-vocab search
-│   │   ├── UniversalIdentityHubPanel.tsx  # Student/person gallery with Edit / +Pose modal & error logs
-│   │   ├── AttendanceProPanel.tsx         # 5-group attendance dashboard & exports
-│   │   ├── ScanPhotoScreen.tsx            # Camera-free single/multi-photo & PDF/CV scanner
-│   │   ├── RecordingsScreen.tsx           # 24/7 clips & 7-shot event gallery with Delete / Clear All
-│   │   └── RulesScreen.tsx                # PDF/DOCX/TXT rule cards & compliance scoring
-│   ├── db/
-│   │   ├── schema.ts                      # Complete PostgreSQL Drizzle ORM schema
-│   │   └── seed.ts                        # Initial bootstrap & configuration seeding
-│   └── lib/
-│       ├── auth.ts                        # bcrypt hashing, HttpOnly DB sessions, brute-force lockout
-│       ├── rbac.ts                        # 3-tier role-based access matrix (admin / organizer / viewer)
-│       ├── security-utils.ts              # HMAC-SHA256 bridge signing, SSRF filter, CSV sanitization
-│       └── camera-stream-registry.ts      # Persistent global MediaStream registry (prevents auto-stop)
-└── vision_service/
-    ├── vision_bridge_server.py            # FastAPI engine, endpoints, workers & startup banners
-    ├── yolo_ensemble.py                   # YOLO26/YOLO11/YOLO-World loader, device auto-detect & WBF
-    ├── face_engine.py                     # InsightFace buffalo_l ArcFace + 2-view TTA demographics
-    ├── universal_gallery.py               # SQLite + multi-embedding face gallery & 3-of-5 consensus
-    ├── realism_filter.py                  # 7-Layer Anti-False-Positive Filter + Raw/Passed telemetry
-    ├── compliance_engine.py               # Live PPE, ethical/unethical scoring & action tags
-    ├── event_capture.py                   # 7-shot SHA-256 evidence generator
-    ├── video_recorder.py                  # Continuous 24/7 ring buffer & partial-video safe flush
-    ├── script_guard.py                    # Enforces English / Roman Urdu only on voice transcription
-    ├── requirements.txt                   # CPU-compatible Python 3.12 dependencies
-    └── categories.json                    # Universal object classification categories
+├── src/                                   # Next.js 16 app, API routes, components, Drizzle DB
+└── vision_service/                        # Python 3.12 FastAPI Vision Bridge (YOLO + InsightFace)
 ```
 
 ---
 
-## 4. Core Features & How Each Module Works
+## 9. Optional Cloud Hosting
 
-| Module | How It Works |
-| :--- | :--- |
-| **Live Multi-Camera Wall** | Stores active `MediaStream` objects outside React unmount cycles (`camera-stream-registry.ts`) so cameras never turn off on tab/state changes. Canvas overlays only clear *after* a new response arrives (zero flicker) and scale strictly by `videoWidth / frameSize.width`. |
-| **Face Recognition & Consensus** | Extracts 512-D ArcFace embeddings via InsightFace (`buffalo_l` on ONNX Runtime CPU). Uses **3-of-5 multi-frame consensus** (`Verifying` → `Identified`) plus a best-vs-second-best margin check to prevent misidentification. |
-| **Age & Gender Demographics** | Runs 2-view test-time augmentation (`genderage.onnx`) returning male/female softmax probabilities, estimated age range, life-stage category, and confidence %. Low-confidence faces display `Not sure` instead of guessing. |
-| **7-Layer Realism Filter** | Filters raw YOLO detections through geometric bounds (tuned for close-up laptop webcams), static fixture masking, pose binding, temporal track voting, HSV material check, async VLM audit, and hard-negative suppression — reporting exact `raw_count`, `passed_count`, and `dropped_by_layer`. |
-| **Auto-Capture & 24/7 Buffer** | Triggers an instant **7-shot HD evidence burst** (full frame, annotated frame, person crop, face crop, body crop, wide shot, follow-up frame + SHA-256 hash) FIRST, while recording a rolling clip that safely flushes partial clips if interrupted. |
-| **Attendance & Exports** | Tracks **5 groups** (`Students`, `Office`, `Workplace`, `Restaurant`, `Visitors`) with configurable start time, late-after, and absent-after thresholds. Supports manual edits (reason required) and real **PDF**, **Excel (`.xlsx`)**, and **CSV** exports. |
-| **Mobile QR Cameras** | Generates LAN-IP HTTPS links (`https://<Wi-Fi-IP>:3000/mobile-cam`) so Android Chrome & iOS Safari can stream concurrently beside the laptop webcam and CCTV/RTSP cameras. |
-| **Security & 3-Tier RBAC** | Server-side `admin` (Full Access), `organizer` (Control), and `viewer` (Read-Only) roles with bcrypt hashes, HttpOnly PostgreSQL sessions, HMAC-SHA256 timestamped anti-replay bridge headers, SSRF port allowlists, and CSV formula sanitization. |
+- **Vercel (Frontend):** Connect this repository in Vercel (`vercel.json` is pre-configured). Attach a free **Neon PostgreSQL** database under **Storage** and run `node scripts/init-cloud-db.mjs` to push tables and activate the Control + View accounts.
+- **Free 24/7 Architecture Guide:** See [`DEPLOY-FREE-24x7.md`](./DEPLOY-FREE-24x7.md) for Vercel + Neon + Hugging Face Spaces (`Dockerfile.hf`).
+- **Docker Compose:** Run `docker compose up --build` on any server with Docker installed.
 
 ---
 
-## 5. Verified Accuracy & Performance Benchmarks
+## 10. Verified Checks & Benchmarks
 
-All metrics below were measured live on the project test suite (Windows CPU — **no NVIDIA CUDA GPU**):
-
-| Verification Check | Measured Result |
+| Check | Result |
 | :--- | :--- |
 | Automated regression suite (`scripts/verify_all.py`) | **19 / 19 passed (0 failed)** |
-| Python Vision Bridge selftest (`--selftest`) | **PASS** — all 10 enterprise pillars verified |
-| Group photo (`IMG_0472_original.jpg`) via `/api/vision/detect` | **HTTP 200**, `18` detections (`raw=18, passed=18`), `6` faces detected, `~2.6s–3.8s` warm CPU |
-| Close-up 640×360 laptop webcam crop | **HTTP 200**, `905 ms`, `person` & `face` preserved (`L1_GEOM` drop fix verified) |
-| 3-of-5 temporal consensus test | `f1=Verifying(1/3) → f2=Verifying(2/3) → f3=Identified(3/3)` |
-| Auto ↔ Manual detector switch under concurrent `/detect` | **4 / 4 HTTP 200**, zero crashes or freezes |
-| Unauthenticated `GET /api/cameras/bridge` | **HTTP 200** (`reachable=True`, zero `401` errors) |
-| Attendance exports (daily) | Real binary **PDF** (`1,626 B`), **XLSX** (`3,023 B`), **CSV** (`1,340 B`) |
-| Voice script guard (Devanagari / Urdu → Roman Urdu) | **PASS** — zero forbidden Unicode script characters |
-| Build & static analysis | `tsc --noEmit`: **0 errors** · `eslint .`: **0 errors / 0 warnings** · `next build`: **exit 0** |
-| Heavy optional detectors (`megadetector`, `speciesnet`, `birdnet`, `groundingdino`, `sam2`, `florence2`) | **Disabled by default** to keep CPU usage light |
+| Python Vision Bridge selftest (`--selftest`) | **PASS** — all 10 pillars verified |
+| Group photo (`IMG_0472_original.jpg`) via `/api/vision/detect` | **HTTP 200**, `18` detections (`raw=18, passed=18`), `6` faces |
+| Close-up 640×360 laptop webcam crop | **HTTP 200**, `905 ms`, `person` & `face` preserved |
+| 3-of-5 temporal consensus test | `Verifying(1/3) -> Verifying(2/3) -> Identified(3/3)` |
+| Attendance exports | Binary **PDF**, **XLSX**, and **CSV** verified |
+| TypeScript & Python checks | `tsc --noEmit`: **0 errors** · `compileall`: **0 errors** |
+| Security scan | **0** leaked `.env` secrets, **0** personal photos, **0** Admin credentials |
 
 ---
 
-## 6. How to Install & Run Locally (Windows)
-
-### Prerequisites
-- **Node.js 20+**
-- **Python 3.12** (with `pip`)
-- **PostgreSQL 16** (running locally)
-
-> **Note:** GitHub hosts source code and documentation only. Because this app requires PostgreSQL, Next.js API routes, and a Python AI engine (port `8001`), run it locally using the 3 steps below.
-
-### Quick Start (3 Steps)
-1. **Clone or download & extract** this repository into a local folder.
-2. **Run first-time setup**: double-click `setup-evaluation.bat`
-   - Copies `.env.example` → `.env` and generates unique cryptographic secrets
-   - Installs Node.js dependencies (`npm install`)
-   - Pushes all PostgreSQL tables automatically (`npx drizzle-kit push --force`)
-   - Installs Python Vision Bridge packages (`vision_service/requirements.txt`)
-   - Activates the evaluation **Control** account in PostgreSQL
-   *(If your PostgreSQL password differs, update `DATABASE_URL` inside `.env` and re-run.)*
-3. **Launch the platform**: double-click `start-evaluation.bat`
-   - Runs `scripts/verify-manifest.mjs` (line-ending-safe SHA-256 check across all files)
-   - Starts the Python AI Vision Bridge on `http://127.0.0.1:8001`
-   - Starts the Next.js Web App on `http://localhost:3000`
-4. Open **`http://localhost:3000`** in Chrome/Edge and click **Allow** when prompted for camera permissions.
-
-
-### 6B. Run in Google Colab (Free Cloud GPU / CPU)
-
-You can test the **Python AI Vision Engine (`YOLO26` + `InsightFace ArcFace` + `Demographics` + `7-Layer Realism Filter` + `FastAPI Bridge`)** directly in **Google Colab** without installing Python or PostgreSQL locally:
-
-1. Open [`colab/Vigil_Sentinel_Pro_Colab.ipynb`](./colab/Vigil_Sentinel_Pro_Colab.ipynb) in Google Colab:  
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gamaali429-coder/vigil-sentinel-pro/blob/main/colab/Vigil_Sentinel_Pro_Colab.ipynb)  
-   *(Because this repository is **Private**, either enable **Include private repos** under Colab's GitHub tab after signing in, or download `Vigil_Sentinel_Pro_Colab.ipynb` and upload it directly via **Colab → File → Upload notebook**.)*
-2. Optional: select **Runtime → Change runtime type → T4 GPU**.
-3. Run **Cells 2 → 6**:
-   - **Cell 2** installs CPU/GPU dependencies automatically (`ultralytics`, `insightface`, `onnxruntime`, `fastapi`, `opencv-python-headless`).
-   - **Cell 3** accepts `Vigil-Sentinel-Pro-Supervisor-Evaluation.zip` upload into `/content/vigil-sentinel-pro`.
-   - **Cell 4** runs `vision_bridge_server.py --selftest` and initializes YOLO26 + InsightFace `buffalo_l`.
-   - **Cell 5** runs interactive **1-photo enrolment + group photo recognition, demographics, and `Raw → Shown` filter stats** rendered inline.
-   - **Cell 6** starts the FastAPI Vision Bridge on port `8001` and verifies `GET /health` returns `200 OK`.
-
-> **Note:** Google Colab runs the **Python AI Vision Engine** interactively in the cloud. For the full **Next.js 16 web UI + PostgreSQL 16 database + live laptop/phone QR camera wall**, use Section 6 (`setup-evaluation.bat` → `start-evaluation.bat`).
-
-
-
-> **100% Free $0 24/7 Cloud Hosting (No Credit Card):** See [`DEPLOY-FREE-24x7.md`](./DEPLOY-FREE-24x7.md) for the exact plug-and-play **Vercel + Neon + Hugging Face Spaces (16 GB RAM)** setup (`Dockerfile.hf`, `vercel.json`, `scripts/init-cloud-db.mjs`).
-
-### 6C. Live 24/7 Cloud Website (Stays ON Even When Laptop & Internet Are OFF)
-
-To give your Sir a real **`https://...`** website link that stays online **24/7 even when your IDE, Wi-Fi, and laptop are shut down**, deploy directly with the included [`render.yaml`](./render.yaml) blueprint:
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/gamaali429-coder/vigil-sentinel-pro)
-
-1. Click **Deploy to Render** above (or go to https://dashboard.render.com → **New → Blueprint** and select `gamaali429-coder/vigil-sentinel-pro`).
-2. Click **Apply** — Render automatically builds and starts:
-   - `vigil-db` (PostgreSQL `app_db`)
-   - `vigil-vision-bridge` (`Dockerfile.vision`, Python 3.12 YOLO26 + InsightFace on port `8001`)
-   - `vigil-sentinel-web` (`Dockerfile.web`, Next.js 16 production server — auto-pushes DB schema and seeds the Control-only account `organizer@vigilai.pro`)
-3. Copy the live `https://vigil-sentinel-web.onrender.com` URL and share it with your Sir alongside the Control credentials in Section 7.
-
-#### Turn the Live Website ON or OFF Anytime (Instant Control)
-- **From Browser (1 click):** Open Render Dashboard → `vigil-sentinel-web` → **Settings → Suspend Service** (shuts it OFF immediately) or **Resume Service** (brings it back ONLINE).
-- **From Terminal (`scripts/cloud-control.ps1`):**
-  ```powershell
-  # Check status
-  .\scripts\cloud-control.ps1 -Action status
-  # Shut website OFF immediately
-  .\scripts\cloud-control.ps1 -Action off
-  # Bring website back ONLINE 24/7
-  .\scripts\cloud-control.ps1 -Action on
-  ```
-- **Quick Temporary Laptop Tunnel:** While your laptop IS on, double-click `scripts\live-tunnel.bat` (`Ctrl+C` turns it OFF immediately).
-
-> *Free cloud tier note:* Render free web services may sleep after ~15 minutes of inactivity and wake automatically (~30–60s) on the first visit; for instant zero-sleep 24/7 inference with zero cold-starts, upgrade the web + bridge services to a paid Starter/Standard instance.
-
----
-
-## 7. Authorized Supervisor Evaluation Account (Control Role Only)
-
-| Field | Value |
-| :--- | :--- |
-| **Email** | `organizer@vigilai.pro` |
-| **Password** | `VSP-mQxYre7DjRLF` |
-| **Role Scope** | **Control Role Only** — Live View, Cameras, Detection, Demographics, Attendance, PPE & Rules, Event Gallery, Exports |
-
-- **Full-Access Administrator credentials are NOT included** in this repository.
-- **1-Click Quick Demo Login is disabled** (`DISABLE_QUICK_DEMO_LOGIN=true`).
-- Private `.env` secrets, API keys, and `presentation/` slides are strictly excluded.
-
----
-
-## 8. Intellectual Property & Restrictions
+## 11. Intellectual Property & Restrictions
 
 - **Forensic Watermark ID:** `VSP-GRADE-AEE022B490F5`
-- Every TypeScript/React file under `src/` and every Python file under `vision_service/` carries an ownership watermark and is hashed in [`MANIFEST_SHA256.json`](./MANIFEST_SHA256.json).
-- Unauthorized copying, redistribution, public mirroring, or reuse of this code or UI design without explicit written permission from the author is prohibited. See [`PROPRIETARY_LICENSE_AND_RESTRICTIONS.txt`](./PROPRIETARY_LICENSE_AND_RESTRICTIONS.txt).
+- Every source file under `src/` and `vision_service/` carries an ownership watermark and is hashed in [`MANIFEST_SHA256.json`](./MANIFEST_SHA256.json).
+- Unauthorized copying, redistribution, or reuse without written permission from the author is prohibited. See [`PROPRIETARY_LICENSE_AND_RESTRICTIONS.txt`](./PROPRIETARY_LICENSE_AND_RESTRICTIONS.txt).

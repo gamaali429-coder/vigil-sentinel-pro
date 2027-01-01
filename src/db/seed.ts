@@ -92,6 +92,38 @@ async function seed(): Promise<void> {
     }
   }
 
+  /* 1b. Ensure evaluation Control & View accounts always exist ---- */
+  const evalAccounts: Array<{ email: string; name: string; role: "organizer" | "viewer"; password: string; department: string }> = [
+    {
+      email: "organizer@vigilai.pro",
+      name: "Evaluation Supervisor (Control)",
+      role: "organizer",
+      password: process.env.EVAL_CONTROL_PASSWORD || "VSP-mQxYre7DjRLF",
+      department: "Operations",
+    },
+    {
+      email: "viewer@vigilai.pro",
+      name: "Evaluation Viewer (Read-Only)",
+      role: "viewer",
+      password: process.env.EVAL_VIEWER_PASSWORD || "VSP-kR7nP2wX9qLm",
+      department: "Observation",
+    },
+  ];
+  for (const acct of evalAccounts) {
+    const existing = await db.select({ id: users.id }).from(users).where(eq(users.email, acct.email)).limit(1);
+    if (existing.length === 0) {
+      const hash = await bcrypt.hash(acct.password, 10);
+      await db.insert(users).values({
+        email: acct.email,
+        name: acct.name,
+        role: acct.role,
+        passwordHash: hash,
+        department: acct.department,
+        failedLogins: 0,
+      });
+    }
+  }
+
   /* 2. Essential singleton configuration tables -------------------- */
   if ((await total(systemSettings)) === 0) {
     await db.insert(systemSettings).values({

@@ -16,9 +16,51 @@ export const dynamic = "force-dynamic";
 
 const startedAt = Date.now();
 
+async function probeVisionBridge() {
+  const baseUrl = (process.env.VISION_SERVICE_URL || "http://127.0.0.1:8001").replace(/\/+$/, "");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2500);
+  try {
+    const res = await fetch(`${baseUrl}/health`, {
+      signal: controller.signal,
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      return {
+        status: "standby" as const,
+        url: baseUrl,
+        reason: `HTTP ${res.status}`,
+      };
+    }
+    const payload = (await res.json().catch(() => ({}))) as {
+      loaded?: boolean;
+      model?: string;
+      device?: string;
+    };
+    return {
+      status: "online" as const,
+      url: baseUrl,
+      loaded: Boolean(payload.loaded),
+      model: payload.model ?? "unknown",
+      device: payload.device ?? "cpu",
+    };
+  } catch (err) {
+    return {
+      status: "standby" as const,
+      url: baseUrl,
+      reason:
+        err instanceof Error && err.name === "AbortError"
+          ? "Vision Bridge timed out (not running or unreachable)"
+          : "Vision Bridge is not running on this host yet",
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export async function GET() {
   const t0 = Date.now();
+  const visionBridge = await probeVisionBridge();
   try {
     await db.execute(sql`select 1`);
     const latencyMs = Date.now() - t0;
@@ -65,21 +107,24 @@ export async function GET() {
       status: "online",
       timestamp: new Date().toISOString(),
       uptimeSeconds: Math.floor((Date.now() - startedAt) / 1000),
+      evaluationRoles: ["organizer", "viewer"],
+      adminExposed: false,
+      backupSystem: "scripts/backup-system.mjs",
       components: {
         database: {
           status: "healthy",
-          engine: "PostgreSQL 16 + Drizzle ORM",
+          engine: "PostgreSQL + Drizzle ORM",
           latencyMs,
         },
+        visionBridge,
         aiEngine: {
-          status: "healthy",
-          runtime: "TensorFlow.js WebGL COCO-SSD + ByteTrack kinematics + HSV PPE/signal CV",
+          status: visionBridge.status === "online" ? "healthy" : "standby",
+          runtime: "TensorFlow.js WebGL COCO-SSD + FastAPI YOLO26 / InsightFace Vision Bridge",
           modelsSupported: [
             "WebGL COCO-SSD (live browser inference)",
-            "YOLOE-26n open-vocabulary pipeline",
-            "YOLOv8n fast edge detector",
-            "YOLO26-Pose fall & fight heuristics",
-            "PPE-v2 hybrid manual review",
+            "YOLO26 / YOLO11 / YOLO-World open-vocabulary pipeline",
+            "InsightFace ArcFace buffalo_l + 2-view TTA demographics",
+            "7-Layer Anti-False-Positive Realism Filter",
           ],
         },
         anprEngine: {
@@ -96,8 +141,16 @@ export async function GET() {
     });
   } catch (err) {
     return NextResponse.json(
-      { ok: false, status: "degraded", error: err instanceof Error ? err.message : "Database unavailable" },
-      { status: 500 }
+      {
+        ok: false,
+        status: "degraded",
+        evaluationRoles: ["organizer", "viewer"],
+        adminExposed: false,
+        backupSystem: "scripts/backup-system.mjs",
+        visionBridge,
+        error: err instanceof Error ? err.message : "Database unavailable",
+      },
+      { status: 500 },
     );
   }
 }
